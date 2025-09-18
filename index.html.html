@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<style>
+/* injected: FAQ styles for payments */
+.faq-card{border:1px solid var(--line,rgba(255,255,255,.15));border-radius:12px;background:#0f172a;margin:12px 0}
+.faq-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;cursor:pointer;list-style:none}
+.faq-summary::-webkit-details-marker{display:none}
+.faq-content{padding:14px 18px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
+.faq-chev{width:20px;height:20px;transition:transform .25s ease}
+details[open] .faq-chev{transform:rotate(180deg)}
+
+
+
+
+/* QR images: keep sharp, don't upscale */
+.qr-step .imgbox{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px;
+  min-height:240px;                 /* карточка повыше */
+  border-radius:10px;
+}
+.qr-step .imgbox img.qr-img{
+  display:block;
+  max-width:100%;
+  height:auto;                      /* убрали фикс. высоту — не растягиваем */
+  max-height:220px;                 /* влезает в карточку */
+  width:auto;                       /* не тянуть ширину, чтобы не мылить */
+  object-fit:contain;               /* не обрезать контент */
+  border-radius:12px;
+  border:2px solid rgba(255,255,255,.2);
+  box-shadow:0 4px 12px rgba(0,0,0,.28);
+  image-rendering:auto;             /* для фото лучше auto */
+  transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.qr-step .imgbox:hover img.qr-img{
+  border-color:#f97316;             /* оранжевая рамка */
+  box-shadow:0 6px 16px rgba(0,0,0,.32);
+}
+
+
+.qr-step .imgbox img.qr-img {
+  display: block;
+  width: 100%;
+  height: 240px;        /* равномерная высота */
+  object-fit: cover;    /* фото во всю рамку */
+  border-radius: 12px;
+  border: 4px solid rgba(255,255,255,.25);
+  box-shadow: 0 4px 14px rgba(0,0,0,.32);
+  transition: border-color .3s ease, transform .3s ease;
+}
+.qr-step .imgbox img.qr-img:hover {
+  border-color: #f97316;  /* оранжевая подсветка */
+  transform: scale(1.02); /* лёгкое увеличение */
+}
+
+</style>
+
+<style>
+/* injected: orange burger button */
+.burger.orange{background:linear-gradient(180deg,#ff8a3d,#ff6a00); border:1px solid rgba(255,255,255,.15); color:#fff}
+.burger.orange:hover{filter:brightness(1.05)}
+</style>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Документ‑Сервис — Страница (standalone preview)</title>
+  <meta name="color-scheme" content="dark light">
+  
+  <style id="bundle-css">html,body{margin:0;padding:0;background:#0B1220;color:#E6EAF0}#faq{color:#E6EAF0;-webkit-tap-highlight-color:transparent;}#faq .faq-title{font-size:clamp(22px,2.6vw,32px);line-height:1.25;margin:0 0 16px;color:#E6EAF0;}#faq .faq-card{background:#0F1621;color:#E6EAF0;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 10px 32px rgba(0,0,0,.28);margin:14px 0;overflow:hidden;}#faq .faq-summary{list-style:none;cursor:pointer;user-select:none;display:grid;grid-template-columns:auto 1fr 24px;align-items:center;gap:12px;padding:18px 20px;font-weight:700;color:#E6EAF0;outline:none;}#faq .faq-summary::-webkit-details-marker{display:none;}#faq .faq-summary:hover{background:rgba(255,255,255,.035);}#faq .faq-summary:focus-visible{box-shadow:inset 0 0 0 2px rgba(122,162,255,.45);border-radius:10px;}#faq .ico{width:34px;height:34px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(122,162,255,.10);border:1px solid rgba(122,162,255,.22);color:#7AA2FF;flex:0 0 34px;}#faq .ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;}#faq .faq-chev{width:24px;height:24px;fill:none;stroke:#E6EAF0;stroke-width:2;opacity:.7;transition:transform .25s ease,opacity .2s ease;}#faq details[open] .faq-chev{transform:rotate(180deg);opacity:1;}#faq .faq-content{background:#0F1621;border-top:1px solid rgba(255,255,255,.06);}#faq .faq-content > div{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 20px;will-change:max-height;}#faq details[open] .faq-content > div{max-height:2000px;padding:14px 20px 18px;}#faq p{margin:0 0 10px;}#faq ul,#faq ol{margin:8px 0 0 22px;}#faq li{margin:4px 0;}#faq .link-orange{color:#FF7A00 !important;}#faq .link-accent{color:#7AA2FF;}#faq .accent{color:#9AB6FF;font-weight:600;}#faq .lead{font-size:1.02em;line-height:1.6;opacity:.95;}#faq .callout{border:1px dashed rgba(255,255,255,.18);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03);margin:10px 0;}#faq .callout .ttl{font-weight:700;display:block;margin-bottom:6px;opacity:.9;}#faq .steps{counter-reset:s;list-style:none;margin:8px 0 0 0;padding:0;}#faq .steps > li{counter-increment:s;margin:10px 0;padding-left:40px;position:relative;}#faq .steps > li::before{content:counter(s);position:absolute;left:0;top:0.2em;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:rgba(122,162,255,.12);border:1px solid rgba(122,162,255,.22);color:#7AA2FF;font-size:.9em;font-weight:700;}#faq .steps > li > ol{margin:8px 0 0 22px;}#faq .steps > li > ol > li{list-style:decimal;padding-left:0;}#faq .steps > li > ol > li::before{content:none;}@media (max-width:640px){#faq .faq-card{border-radius:14px;margin:12px 0;}#faq .faq-summary{grid-template-columns:auto 1fr 20px;gap:10px;padding:14px 14px;}#faq .ico{width:30px;height:30px;border-radius:10px;flex-basis:30px;}#faq .ico svg{width:16px;height:16px;}#faq .faq-chev{width:20px;height:20px;}#faq .faq-content > div{padding:0 14px;}#faq details[open] .faq-content > div{padding:12px 14px 14px;max-height:1800px;}#faq .steps > li{padding-left:34px;}#faq .steps > li::before{width:22px;height:22px;font-size:.8em;border-radius:6px;top:0.25em;}}@media (prefers-reduced-motion:reduce){#faq .faq-content > div{transition:none;}#faq .faq-chev{transition:none;}}@media (max-width:480px){#qr-steps[data-variant="timeline"] .qr-step{padding-left:56px;margin-left:0;}#qr-steps[data-variant="timeline"] .qr-step::before{left:36px;}#qr-steps[data-variant="timeline"] .qr-step::after{left:30px;}#qr-steps[data-variant="timeline"] .qr-step .badge{left:24px;}}@media (max-width:420px){#company .wrap .reveal > div[style*="display:flex"][style*="gap:10px"]{justify-content:center !important;}}@media (width:390px){#qr-steps[data-variant="timeline"] .qr-step{padding-left:58px;}#qr-steps[data-variant="timeline"] .qr-step::before{left:38px;}#qr-steps[data-variant="timeline"] .qr-step::after{left:32px;}#qr-steps[data-variant="timeline"] .qr-step .badge{left:26px;}}.totop .btn.small{min-width:44px;height:44px;line-height:44px;padding:0 12px;border-radius:999px;touch-action:manipulation;}.totop .btn.small:focus-visible{outline:2px solid #fff;outline-offset:2px;}@media (max-width:768px){.totop{opacity:1 !important;pointer-events:auto !important;bottom:calc(96px + env(safe-area-inset-bottom,0px) + 16px);right:14px;}.totop .btn.small{min-width:44px;height:44px;line-height:44px;padding:0 10px;}}#reviews .reveal{opacity:1!important;transform:none!important;filter:none!important}.price-tag{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;background:#0e1729;font-weight:800;letter-spacing:.2px;box-shadow:0 2px 10px rgba(0,0,0,.2) inset;}@media (max-width:768px){.apply-form .actions .btn.cta{position:relative;z-index:10010;touch-action:manipulation;}}body.cookie-open .site-header,body.cookie-open #burger,body.cookie-open .mobile-menu{pointer-events:auto !important;}.site-header{z-index:10002;}#navtoggle{position:fixed;left:-9999px;top:-9999px}.burger-btn{display:none;position:fixed;right:14px;top:14px;z-index:1001;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(8,18,37,.8);backdrop-filter:saturate(1.2) blur(4px)}@media(max-width:820px){.burger-btn{display:inline-block}}.nav-panel{position:fixed;inset:0;z-index:1000;background:rgba(8,18,37,.96);opacity:0;pointer-events:none;transition:opacity .25s;padding:80px 24px}#navtoggle:checked ~ .nav-panel{opacity:1;pointer-events:auto}.nav-panel a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;text-decoration:none}@media(min-width:1025px){.totop{display:none!important}}@media (max-width:1024px){#company .wrap.hero .reveal > div[style*="display:flex"][style*="flex-wrap:wrap"]{justify-content:center;width:100%}}@media (max-width:540px){.btn{width:100%;justify-content:center;min-height:44px}}.reveal{opacity:1!important;transform:none!important;filter:none!important}:root{--bg:#0a101a;--card:#121a2a;--line:#1e2a3c;--text:#e9eef7;--muted:#a7b3c8;--brand:#88b9ff;--accent:#6ea8ff;--cta1:#3e66ff;--cta2:#2b4de0;--radius:16px;--shadow:0 10px 30px rgba(0,0,0,.35);--maxw:1200px;--headerH:86px;}html,body{width:100%;overflow-x:hidden;background:var(--bg)}.drs *{box-sizing:border-box}.drs img,.drs svg{max-width:100%;height:auto}.drs{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;letter-spacing:.2px;width:100%;}.drs a{color:var(--brand);text-decoration:none}.drs a:hover{text-decoration:underline}.drs h1,.drs h2,.drs h3{line-height:1.25;margin:0 0 .6em;overflow-wrap:anywhere;word-break:break-word}.drs h1{font-size:40px}.drs h2{font-size:32px}.drs h3{font-size:20px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px;width:100%}section{padding:96px 0;border-bottom:1px solid var(--line)}.muted{color:var(--muted)}.lead{font-size:18px;color:var(--muted)}.reveal{opacity:1;transform:none;filter:none}.js .reveal{opacity:0}.js .reveal.is-visible{opacity:1;transform:none;filter:none}.reveal.delay-1{transition-delay:.08s}.reveal.delay-2{transition-delay:.16s}.reveal.delay-3{transition-delay:.24s}section,[id]{scroll-margin-top:calc(var(--headerH)+10px)}.site-header{position:sticky;top:0;z-index:10000;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(6,10,18,.94),rgba(6,10,18,.82));contain:paint;}.site-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('https://i.imgur.com/9LGVCwN.jpeg') center 34% / cover no-repeat;opacity:.28;transform:translateZ(0);}.site-header .row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:28px 0;transition:padding .2s ease}.site-header.shrink .row{padding:18px 0}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--text)}.logo{width:40px;height:40px;transition:width .2s ease,height .2s ease}.site-header.shrink .logo{width:32px;height:32px}.logo .shield{fill:rgba(136,185,255,.18);stroke:rgba(255,255,255,.6);stroke-width:1.2}.logo .check{stroke:#9fd2ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}.main-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.main-nav a{display:inline-block;padding:12px 14px;border-radius:10px;color:#eef4ff;white-space:nowrap}.main-nav a:hover{background:rgba(136,185,255,.12);text-decoration:none}.rightbox{display:flex;align-items:center;gap:12px}.phone{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(9,13,22,.55);color:#eef4ff}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(180deg,#22325c,#1a2544);color:#f2f6ff;font-weight:800;box-shadow:var(--shadow);line-height:1;min-height:44px}.btn.cta{background:linear-gradient(180deg,var(--cta1),var(--cta2))}.btn.small{padding:10px 14px;min-height:38px}.btn:hover{filter:brightness(1.06);text-decoration:none}.icon-inline{width:18px;height:18px}.burger{display:none;width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.15);background:rgba(12,18,32,.7);color:#f2f6ff;cursor:pointer}.burger svg{width:22px;height:22px}.mobile-menu{position:fixed;inset:0 0 0 auto;width:min(88%,420px);background:#0b1220;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .3s ease;z-index:10001;display:flex;flex-direction:column}.mobile-menu.open{transform:translateX(0)}.mm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid var(--line);background:#0e1729}.mm-links{display:grid;gap:6px;padding:12px 12px 18px}.mm-links a{padding:12px 12px;border-radius:10px;border:1px solid var(--line);background:#0f192f;color:#eaf1fb}.mm-contacts{margin-top:auto;padding:14px 12px;border-top:1px solid var(--line);display:grid;gap:8px;background:#0b1220}.mm-contacts a{color:var(--brand);display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}.mm-close{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:#0f192f;cursor:pointer}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:10000}.overlay.show{opacity:1;pointer-events:auto}.hero{padding:160px 0 90px;display:grid;gap:28px}.hero .accentbar{width:74px;height:6px;border-radius:8px;background:linear-gradient(90deg,var(--cta1),var(--accent));box-shadow:0 6px 18px rgba(62,102,255,.35)}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#12203a;color:#a8c0ff;border:1px solid var(--line);font-size:12px;letter-spacing:.06em}.steps{display:grid;gap:14px}.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0e1729}.step .num{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:#0f1a31;color:var(--accent);border:1px solid var(--line)}.list{display:grid;gap:10px}.list li{background:#0e1729;padding:12px 14px;border:1px solid var(--line);border-radius:10px}.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}.factitem{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid #324567;border-radius:12px;background:#0e1729;transition:border-color .2s ease,box-shadow .2s ease}.factitem:hover{border-color:#4a69a8;box-shadow:0 0 0 2px rgba(136,185,255,.08) inset}.factitem .fi{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:10px;background:#0f1a31;border:1px solid #324567;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}.factitem .fi svg{width:24px;height:24px;stroke:#a8c7ff;fill:none;stroke-width:1.7}.factitem .txt{font-weight:900;color:#eef4ff}.factitem .sub{color:#b8c6de;font-size:13px;display:block;margin-top:4px}.faq{display:grid;gap:12px}.faq-item{border:1px solid var(--line);border-radius:12px;background:#0e1729;overflow:hidden}.faq-q{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;font-weight:800}.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 18px}.faq-item.open .faq-a{padding:0 18px 16px}.faq-item .chev{transition:transform .25s ease}.faq-item.open .chev{transform:rotate(180deg)}.paygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.pay{display:grid;gap:10px;align-content:start}.pay .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:#0f1a31;border:1px solid #324567}.pay .icon svg{width:24px;height:24px;stroke:#a8c7ff;fill:none;stroke-width:1.6}.pay .icon svg .fill{fill:#a8c7ff;stroke:none}.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.contact{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;background:#0e1729}.contact .ico{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:#0f1a31;border:1px solid var(--line)}.apply-form.card{margin-top:20px}.apply-form .progress{height:8px;background:#0f1a31;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}.apply-form .bar{height:100%;width:50%;background:linear-gradient(90deg,var(--cta1),var(--accent));transition:width .3s ease}.apply-form .stepper{display:flex;gap:6px;margin-bottom:10px}.apply-form .dot{width:10px;height:10px;border-radius:999px;background:#273552}.apply-form .dot.active{background:var(--accent)}.apply-form .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.apply-form .field{display:grid;gap:6px}.apply-form input,.apply-form textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0e1729;color:var(--text)}.apply-form textarea{min-height:120px;resize:vertical}.apply-form .agree{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:10px;font-size:13px;color:var(--muted);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0e1729;writing-mode:horizontal-tb!important;white-space:normal;word-break:break-word;overflow-wrap:anywhere;min-width:0}.apply-form .agree input{margin-top:3px}.apply-form .agree span{display:block;min-width:0}.apply-form .actions{display:flex;gap:10px;flex-wrap:wrap}.apply-form .step-pane{display:none}.apply-form .step-pane.active{display:block}.err{color:#ff8a8a;font-size:12px;display:none}.invalid{border-color:#ff8a8a!important;box-shadow:0 0 0 2px rgba(255,138,138,.1) inset}@media(max-width:640px){.apply-form .twocol{grid-template-columns:1fr}}#reviews .reviewsGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.slider{position:relative;overflow:hidden;border-radius:var(--radius);background:#0f1626}.slides{display:flex;transition:transform .5s ease;will-change:transform;touch-action:pan-y;background:#0f1626}.slide{min-width:100%;padding:24px;display:grid;gap:12px;border-right:1px solid var(--line);background:#0f1626}.review-head{display:flex;gap:10px;align-items:center}.avatar{width:40px;height:40px;border-radius:50%;background:#0f1a31;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--accent)}.review-meta{display:grid;line-height:1.3}.review-name{font-weight:800}.review-country{color:var(--muted);font-size:14px}.review-text{color:var(--text);opacity:.96}.slider-nav{position:absolute;inset:auto 12px 12px 12px;display:flex;justify-content:space-between;pointer-events:none}.navbtn{pointer-events:auto;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#101a2d;border:1px solid var(--line);color:var(--text);cursor:pointer}.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:6px}.dot{width:8px;height:8px;border-radius:999px;background:#2a3550;border:1px solid var(--line);opacity:.9;cursor:pointer}.dot.active{background:#88b9ff;opacity:1}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1a31;color:var(--text);border:1px solid var(--line);padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:10004}.toast.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(-4px)}.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:10002;background:rgba(0,0,0,.55)}.modal.open{display:flex}.modal .panel{width:min(920px,100%);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#101827,#0b1220);border:1px solid #2b3b5f;border-radius:16px;box-shadow:var(--shadow)}.modal .panel header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #2b3b5f;background:#0e1729;color:#eaf1fb}.modal .panel header strong{font-weight:900;letter-spacing:.02em}.modal .panel .content{padding:18px;font-size:15.5px;line-height:1.7;color:#dbe4ff}.modal .panel .content p{color:#dbe4ff}.modal .panel .content ol{margin:8px 0 0 18px;display:grid;gap:10px}.modal .panel .content li{color:#dbe4ff;background:#0f1626;border:1px solid #2b3b5f;border-radius:10px;padding:10px 12px}.modal .panel .content a{color:#9ec4ff}.compliance-list{display:grid;gap:10px}.compliance-list li{border:1px solid var(--line);background:#0e1729;border-radius:10px;padding:12px 14px}.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:10001;display:none;gap:10px;justify-content:center;background:linear-gradient(180deg,rgba(6,10,18,0),rgba(6,10,18,.85));padding:8px 12px 12px;backdrop-filter:blur(6px);justify-content:center;gap:10px;}.sticky-cta .btn{flex:1}.sticky-cta .phone{display:none}@media(max-width:768px){.sticky-cta{display:flex}body{padding-bottom:76px}.sticky-cta .phone{display:inline-flex}}.deliveryGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.delivery-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}.icon-badge{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:#0f1a31;border:1px solid #324567;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}.icon-badge svg{width:22px;height:22px;stroke:#a8c7ff;fill:none;stroke-width:1.7}.totop{position:fixed;right:16px;bottom:76px;z-index:9998;opacity:0;pointer-events:none;transition:opacity .25s ease}.totop.show{opacity:1;pointer-events:auto}.totop .btn.small{background:linear-gradient(180deg,var(--cta1),var(--cta2));border-color:rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 2px rgba(136,185,255,.18) inset}@media(max-width:768px){.totop{bottom:120px;right:14px}}@media(max-width:1180px){.site-header .row{grid-template-columns:auto auto auto}}@media(max-width:1024px){.main-nav{display:none}.burger{display:flex}.rightbox .phone{display:none}.grid-3{grid-template-columns:1fr 1fr}.contacts{grid-template-columns:1fr 1fr}.deliveryGrid{grid-template-columns:1fr}.delivery-cards{grid-template-columns:1fr 1fr}#reviews .reviewsGrid{grid-template-columns:1fr}}@media(max-width:640px){.grid-3,.grid-2,.contacts{grid-template-columns:1fr}.hero{padding-top:130px}.drs h1{font-size:28px}.drs h2{font-size:24px}#company .wrap,#company .reveal,#company h1,#company .lead{text-align:center}.delivery-cards{grid-template-columns:1fr}}#reviews,#reviews .reviewsGrid,#reviews .slider,#reviews .slides,#reviews .slide,#reviews .card.review-form,#reviews .card,#reviews .t-card,#reviews .t-container,#reviews .t-rec,#reviews .t396__artboard{background:#0f1626 !important;color:var(--text) !important;}#reviews .slide,#reviews .card.review-form{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}#reviews .review-form input,#reviews .review-form textarea{width:100%;box-sizing:border-box;background:#0e1729 !important;color:var(--text) !important;border:1px solid var(--line) !important;border-radius:10px;padding:12px 14px;}html{-webkit-text-size-adjust:100%}:root{--safeB:env(safe-area-inset-bottom,0px)}html,body,.drs{width:100%;max-width:100%;overflow-x:hidden}input,textarea,select{font-size:16px}.drs p,.drs li,.drs .muted,.drs strong,.drs h3{word-break:normal;overflow-wrap:break-word;hyphens:auto}.wrap,.grid-2>*,.grid-3>*,.factgrid>*,.contacts>*,.deliveryGrid>*,.delivery-cards>*,.paygrid>*{min-width:0}.sticky-cta{padding:8px 12px calc(12px + var(--safeB))}@media(max-width:768px){body{padding-bottom:calc(76px + var(--safeB))}}@media(max-width:768px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}.factgrid{grid-template-columns:1fr}.paygrid{grid-template-columns:1fr 1fr}.contacts{grid-template-columns:1fr}}@media(max-width:430px){.paygrid{grid-template-columns:1fr}.card{padding:16px}}@media(max-width:768px){.sticky-cta .phone{display:none !important}}.service-img,.service-head{display:block;width:100%;height:auto;border-radius:12px;background:#0f1626}.service-img{margin:10px 0;aspect-ratio:16/10;object-fit:cover}.service-head{margin:8px 0 10px;aspect-ratio:16/9;object-fit:contain;padding:10px}@media(max-width:430px){.service-img{aspect-ratio:16/11}.service-head{aspect-ratio:16/10}}:root{--svcW:1200;--svcH_img:750;--svcH_head:675;}.service-img{aspect-ratio:var(--svcW) / var(--svcH_img)}.service-head{aspect-ratio:var(--svcW) / var(--svcH_head)}picture.service-img,.service-img{display:block;width:100%;aspect-ratio:16/10;margin:10px 0;background:transparent !important;border:none !important;box-shadow:none !important;border-radius:12px;}picture.service-img img,.service-img img{display:block;width:100%;height:100%;object-fit:cover;border:none !important;border-radius:12px;}.factgrid p,.factgrid li,.factgrid h3,.factgrid .muted,.factgrid strong{word-break:normal !important;overflow-wrap:break-word !important;hyphens:auto !important;}.grid-3 .card,.grid-2 .card,.factgrid .card,.paygrid .card,.delivery-cards .card,.contacts .contact,#services .card,#payments .card,#company .card,#delivery .card{word-break:normal !important;overflow-wrap:break-word !important;hyphens:auto !important;-webkit-hyphens:auto !important;}.grid-3 .card h3,.grid-2 .card h3,.factgrid .txt,.paygrid .card strong,.delivery-cards .card strong,.contacts .contact strong{word-break:normal !important;hyphens:auto !important;-webkit-hyphens:auto !important;}@media(max-width:430px){.drs{letter-spacing:.15px}.drs h1,.drs h2,.drs h3{letter-spacing:.06em}}@media(max-width:768px){.paygrid{grid-template-columns:1fr 1fr}.delivery-cards{grid-template-columns:1fr}}@media(max-width:430px){.paygrid{grid-template-columns:1fr}}.pay .icon,.icon-badge{flex:0 0 44px}.drs p,.drs li,.drs .muted,.drs strong,.drs .txt{word-break:normal !important;overflow-wrap:break-word !important;hyphens:auto !important;-webkit-hyphens:auto !important;}@media(max-width:1024px){.delivery-cards{grid-template-columns:1fr 1fr !important}}@media(max-width:640px){.delivery-cards{grid-template-columns:1fr !important}}@media(max-width:640px){.delivery-cards .card,.delivery-cards .card *{letter-spacing:.02em !important}}.delivery-cards .card p,.delivery-cards .card li,.delivery-cards .card strong{white-space:normal !important;word-break:normal !important;overflow-wrap:normal !important;hyphens:none !important;}@media(max-width:768px){.delivery-cards .card p,.delivery-cards .card li,.delivery-cards .card strong{font-size:15px !important;line-height:1.55 !important;}}@media(max-width:430px){.delivery-cards .card p,.delivery-cards .card li,.delivery-cards .card strong{font-size:14px !important;line-height:1.55 !important;}}@media(max-width:390px){.delivery-cards .card p,.delivery-cards .card li,.delivery-cards .card strong{font-size:13.5px !important;line-height:1.55 !important;}}.paygrid .card,.paygrid .card *,.factgrid .card,.factgrid .card *,.factgrid .sub,.factgrid .txt{white-space:normal !important;word-break:normal !important;overflow-wrap:normal !important;hyphens:none !important;}@media(max-width:768px){.paygrid .card,.paygrid .card *,.factgrid .card,.factgrid .card *{font-size:15px !important;line-height:1.55 !important;}}@media(max-width:430px){.paygrid .card,.paygrid .card *,.factgrid .card,.factgrid .card *{font-size:14px !important;line-height:1.55 !important;}}@media(max-width:390px){.paygrid .card,.paygrid .card *,.factgrid .card,.factgrid .card *{font-size:13.5px !important;line-height:1.55 !important;}}html,body,.drs{overflow-x:hidden !important;max-width:100%;}.drs,.drs *{white-space:normal !important;word-break:normal !important;overflow-wrap:break-word !important;hyphens:auto !important;-webkit-hyphens:auto !important;}.apply-form textarea,#reviewForm textarea{white-space:pre-wrap !important;}img,picture,video,svg{max-width:100%;height:auto;}.card,.contact{max-width:100%;}.drs,.drs *{word-break:normal !important;overflow-wrap:break-word !important;hyphens:auto !important;-webkit-hyphens:auto !important;}html{font-size:16px;}body{font-size:clamp(14px,1.1vw + 0.1rem,16px);line-height:1.6;}.drs h1{font-size:clamp(26px,2.6vw + .8rem,40px);}.drs h2{font-size:clamp(22px,2.1vw + .6rem,32px);}.drs h3{font-size:clamp(18px,1.2vw + .4rem,20px);}@media (max-width:1280px){.grid-3{grid-template-columns:1fr 1fr;}}@media (max-width:1024px){.grid-3,.grid-2,.factgrid{grid-template-columns:1fr !important;}.contacts{grid-template-columns:1fr !important;}}@media (min-width:1025px){.paygrid{grid-template-columns:repeat(4,1fr);}.delivery-cards{grid-template-columns:repeat(3,1fr);}}@media (max-width:1024px){.paygrid{grid-template-columns:1fr 1fr !important;}.delivery-cards{grid-template-columns:1fr 1fr !important;}}@media (max-width:640px){.paygrid{grid-template-columns:1fr !important;}.delivery-cards{grid-template-columns:1fr !important;}}.pay .icon,.icon-badge{flex:0 0 44px;}.card{padding:clamp(16px,1.2vw + .2rem,22px);}.list li{padding:clamp(10px,1vw + .1rem,12px) 14px;}img,picture,video,svg{max-width:100%;height:auto;}@media (min-width:1200px){.delivery-cards{grid-template-columns:1fr 1fr !important;gap:18px !important;}.delivery-cards .card{max-width:680px;}}.delivery-cards .card,.delivery-cards .card *{hyphens:none !important;-webkit-hyphens:none !important;word-break:normal !important;overflow-wrap:break-word !important;}@media (min-width:1200px){.delivery-cards .card{font-size:15.5px;line-height:1.58;}}@media (min-width:1200px){#insights .grid-3{grid-template-columns:1fr 1fr !important;gap:20px !important;}.factgrid{grid-template-columns:1fr 1fr !important;gap:12px !important;}#delivery .delivery-cards{grid-template-columns:1fr 1fr !important;}}@media (max-width:1024px){#insights .grid-3,.factgrid,#delivery .delivery-cards{grid-template-columns:1fr !important;}}#insights .card,#insights .card *,.factgrid,.factgrid *,#delivery .delivery-cards .card,#delivery .delivery-cards .card *{hyphens:none !important;-webkit-hyphens:none !important;word-break:normal !important;overflow-wrap:break-word !important;letter-spacing:.02em;}@media (min-width:1200px){#insights .card,.factgrid .card,#delivery .delivery-cards .card{font-size:15.6px;line-height:1.6;}}@media (min-width:1200px){#insights .grid-3{grid-template-columns:repeat(2,minmax(520px,1fr)) !important;gap:22px !important;}.factgrid{grid-template-columns:repeat(2,minmax(520px,1fr)) !important;gap:14px !important;}#delivery .delivery-cards{grid-template-columns:repeat(2,minmax(520px,1fr)) !important;}#insights .card,#insights .card *,.factgrid .card,.factgrid .card *,#delivery .delivery-cards .card,#delivery .delivery-cards .card *{hyphens:none !important;-webkit-hyphens:none !important;word-break:normal !important;overflow-wrap:normal !important;letter-spacing:.02em;}}@media (max-width:1024px){#insights .grid-3,.factgrid,#delivery .delivery-cards{grid-template-columns:1fr !important;}}@media (max-width:640px){.drs,.drs *{hyphens:none !important;-webkit-hyphens:none !important;word-break:normal !important;overflow-wrap:break-word !important;}body{font-size:14px !important;line-height:1.6 !important;}.drs h1{font-size:26px !important;}.drs h2{font-size:22px !important;}.drs h3{font-size:18px !important;}}.drs .card p,.drs .card li,.drs .card .muted,.drs .card strong,.drs .card em,.drs .card h2,.drs .card h3,.drs .list li{hyphens:none !important;-webkit-hyphens:none !important;word-break:normal !important;overflow-wrap:break-word !important;}.drs .card *{max-width:100%;}@media (max-width:1440px){#company .factgrid{grid-template-columns:1fr !important;}}@media (min-width:1441px){#company .factgrid{grid-template-columns:1fr 1fr !important;}}#delivery .delivery-cards .card{overflow:hidden;}@media (min-width:1200px){#delivery .delivery-cards{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(360px,1fr)) !important;gap:16px !important;}}#delivery .delivery-cards .card{min-width:0 !important;}#delivery .delivery-cards{overflow:hidden;}@media (max-width:640px){.drs p,.drs li,.drs h1,.drs h2,.drs h3,.drs .muted,.drs .lead{-webkit-hyphens:none !important;hyphens:none !important;word-break:keep-all !important;overflow-wrap:break-word !important;-webkit-hyphenate-character:"" !important;}}@supports (-webkit-touch-callout:none){@media (max-width:640px){.drs p,.drs li,.drs h1,.drs h2,.drs h3,.drs .muted,.drs .lead{-webkit-hyphens:none !important;-webkit-hyphenate-character:"" !important;word-break:keep-all !important;}}}@media (max-width:768px){body{padding-bottom:calc(88px + env(safe-area-inset-bottom)) !important;}.sticky-cta{padding-bottom:calc(8px + env(safe-area-inset-bottom)) !important;}.totop{right:14px;bottom:calc(128px + env(safe-area-inset-bottom)) !important;}.totop .btn.small{min-height:40px;padding:10px 12px;}}@media (max-width:640px){.card{padding:16px !important;}.list li{padding:10px 12px !important;}}@media (max-width:390px){.drs h1{font-size:24px !important;}.drs h2{font-size:20px !important;}}#cookieBanner{position:fixed !important;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom)) !important;z-index:10006 !important;display:flex !important;align-items:center;gap:12px;padding:12px 14px !important;background:#0f1a31 !important;border:1px solid var(--line) !important;border-radius:12px !important;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 24px);color:var(--text);pointer-events:auto;}#cookieBanner .actions{display:flex;gap:8px;margin-top:8px;}#cookieBanner .btn{flex:0 0 auto;}#cookieBanner a{color:var(--brand);text-decoration:underline;}#cookieBanner p,#cookieBanner div,#cookieBanner a,#cookieBanner span{white-space:normal !important;word-break:normal !important;overflow-wrap:break-word !important;-webkit-hyphens:none !important;hyphens:none !important;}@media (min-width:1025px){#cookieBanner{left:auto;right:24px;bottom:24px !important;max-width:520px;}}@media (max-width:768px){body.cookie-open{padding-bottom:calc(176px + env(safe-area-inset-bottom)) !important;}}#cookieBanner{position:fixed !important;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom)) !important;z-index:10000 !important;display:flex !important;gap:12px;align-items:center;padding:12px 14px !important;background:#0f1a31 !important;border:1px solid var(--line) !important;border-radius:12px !important;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 24px);pointer-events:auto !important;}#cookieBanner *,#cookieBanner .btn{pointer-events:auto !important;}#cookieBanner a{color:var(--brand);text-decoration:underline;}#cookieBanner p,#cookieBanner div,#cookieBanner a,#cookieBanner span{white-space:normal !important;overflow-wrap:break-word !important;word-break:normal !important;-webkit-hyphens:none !important;hyphens:none !important;}body.cookie-open{padding-bottom:calc(176px + env(safe-area-inset-bottom)) !important;}#cookieBackdrop{position:fixed;inset:0;display:none;z-index:10000;background:transparent;}body.cookie-open #cookieBackdrop{display:block;}#cookieBanner{position:fixed !important;left:0;right:0;bottom:0 !important;z-index:10000 !important;display:flex !important;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px calc(12px + env(safe-area-inset-bottom)) !important;background:#0f1a31 !important;border-top:1px solid var(--line) !important;border-left:none !important;border-right:none !important;border-bottom:none !important;border-radius:0 !important;box-shadow:0 -8px 24px rgba(0,0,0,.35);pointer-events:auto !important;}#cookieBanner .actions{display:flex;gap:8px;flex-shrink:0;}#cookieBanner a{color:var(--brand);text-decoration:underline;}#cookieBanner p,#cookieBanner div,#cookieBanner a,#cookieBanner span{white-space:normal !important;overflow-wrap:break-word !important;word-break:normal !important;-webkit-hyphens:none !important;hyphens:none !important;}@media (min-width:1025px){#cookieBanner{padding:14px 20px !important;}}body.cookie-open .sticky-cta{transform:translateY(-64px);}body.cookie-open #totop{bottom:calc(140px + env(safe-area-inset-bottom)) !important;}body.cookie-open{padding-bottom:calc(90px + env(safe-area-inset-bottom)) !important;}#cookieBanner,#cookieBanner *{pointer-events:auto !important;}#cookieBanner .btn{position:relative;z-index:2147483648 !important;touch-action:manipulation;}#cookieBackdrop{pointer-events:auto !important;}#cookieBackdrop{position:fixed;inset:0;display:none;z-index:2147483646;pointer-events:none !important;background:transparent;}body.cookie-open #cookieBackdrop{display:block;}#cookieBanner{position:fixed !important;left:0;right:0;bottom:0 !important;z-index:10000 !important;display:flex !important;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px calc(14px + env(safe-area-inset-bottom)) !important;background:#0f1a31 !important;border-top:1px solid var(--line) !important;border-radius:0 !important;box-shadow:0 -8px 24px rgba(0,0,0,.35);pointer-events:auto !important;}#cookieBanner .actions{display:flex;gap:10px;flex-shrink:0;}#cookieBanner .btn{min-width:112px;text-align:center;cursor:pointer;}#cookieBanner,#cookieBanner *{pointer-events:auto !important;}body.cookie-open .sticky-cta{pointer-events:none !important;}body.cookie-open{padding-bottom:calc(96px + env(safe-area-inset-bottom)) !important;}.hero .accentbar{width:100% !important;height:8px !important;border-radius:8px !important;box-shadow:0 6px 18px rgba(62,102,255,.25);margin:0 0 14px 0;}.hero .accentbar.flag{background:linear-gradient(90deg,#ffffff 0% 33.333%,#1f4bd8 33.333% 66.666%,#d52b1e 66.666% 100%) !important;}.hero .accentbar:not(.flag){background:linear-gradient(90deg,#2563eb,#1e40af) !important;}body.cookie-open .sticky-cta{pointer-events:none !important;}.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:10005;background:rgba(28,32,44,.95);color:#e9eef7;font-size:14px;padding:8px 12px;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(0,0,0,.35);}.cookie-bar__inner{max-width:var(--maxw);margin:0 auto;padding:0 20px;text-align:center}.cookie-bar__link{color:#88b9ff;text-decoration:underline}.cookie-bar__link:hover{text-decoration:none}@media (max-width:768px){.cookie-bar{bottom:calc(80px + env(safe-area-inset-bottom));font-size:13.5px;}}#qr-steps[data-variant="timeline"] .qr-step{position:relative;padding-left:72px;margin-left:8px}#qr-steps[data-variant="timeline"] .qr-step .badge{position:absolute;left:34px;top:12px;background:#0e1729;z-index:2}#qr-steps[data-variant="timeline"] .qr-step::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:3px;background:rgba(122,162,255,.35);border-radius:2px}#qr-steps[data-variant="timeline"] .qr-step:first-child::before{top:26px}#qr-steps[data-variant="timeline"] .qr-step:last-child::before{bottom:12px}#qr-steps[data-variant="timeline"] .qr-step::after{content:"";position:absolute;left:40px;top:16px;width:15px;height:15px;border-radius:999px;background:#0e1729;border:3px solid rgba(122,162,255,.55);z-index:1}#qr-steps[data-variant="timeline"] .qr-step:not(:last-child){margin-bottom:16px}.qr-steps{display:grid;grid-template-columns:1fr;gap:16px;margin-top:10px}.qr-step{background:#0e1729;border:1px solid var(--line);border-radius:12px;padding:12px;position:relative box-shadow:0 10px 24px rgba(0,0,0,.25);}.qr-step .badge{width:32px;height:32px;border-radius:999px;border:1px solid rgba(122,162,255,.35);color:#7aa2ff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}.qr-step h4{margin:0 0 8px;font-size:16px;line-height:1.35}.qr-step .imgbox{background:#0b1220;border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:center;min-height:120px}.qr-step .imgbox img{max-width:100%;max-height:420px;height:auto;object-fit:contain;border-radius:8px;display:block}@media(max-width:430px){.qr-step .imgbox img{max-height:280px}}#qr-steps[data-variant="cards"] .qr-step{box-shadow:0 8px 20px rgba(0,0,0,.25) box-shadow:0 10px 24px rgba(0,0,0,.25);}#qr-steps[data-variant="cards"] .qr-step .badge{position:relative}#qr-steps[data-variant="compact"] .qr-step{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px box-shadow:0 10px 24px rgba(0,0,0,.25);}#qr-steps[data-variant="compact"] .qr-step .badge{margin:0}#qr-steps[data-variant="compact"] .qr-step h4{margin:0;font-size:15px}#qr-steps[data-variant="compact"] .qr-step .imgbox{min-height:unset;padding:4px}#qr-steps[data-variant="compact"] .qr-step .imgbox img{max-height:80px}#qr-steps[data-variant="timeline"] .qr-step{position:relative;padding-left:72px;margin-left:8px}#qr-steps[data-variant="timeline"] .qr-step .badge{position:absolute;left:34px;top:12px;background:#0e1729;z-index:2}#qr-steps[data-variant="timeline"] .qr-step::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:3px;background:rgba(122,162,255,.35);border-radius:2px}#qr-steps[data-variant="timeline"] .qr-step:first-child::before{top:26px}#qr-steps[data-variant="timeline"] .qr-step:last-child::before{bottom:12px}#qr-steps[data-variant="timeline"] .qr-step::after{content:"";position:absolute;left:40px;top:16px;width:15px;height:15px;border-radius:999px;background:#0e1729;border:3px solid rgba(122,162,255,.55);z-index:1}#qr-steps[data-variant="timeline"] .qr-step:not(:last-child){margin-bottom:16px}</style>
+  <link rel="canonical" href="/">
+
+<style>
+:root{--accent:#f97316}
+.card .ico svg,.icon-badge svg,.contact .ico svg{transition:stroke .25s,fill .25s,transform .25s}
+.card:hover .ico,.card:hover .icon-badge,.contact:hover .ico{color:var(--accent);box-shadow:0 0 0 2px rgba(249,115,22,.15) inset,0 6px 18px rgba(249,115,22,.12);border-radius:12px}
+.card:hover .ico svg,.icon-badge:hover svg,.contact:hover .ico svg{transform:translateZ(0) scale(1.05)}
+</style>
+
+
+<style>
+.rules-block { 
+  line-height: 1.6; 
+  font-size: 1rem; 
+  color: #f0f0f0; 
+}
+.rules-block h4 { 
+  margin-top: 1.2em; 
+  color: #7aa6ff; 
+  font-size: 1.15rem; 
+  font-weight: 600;
+}
+.rules-block ol, 
+.rules-block ul { 
+  margin-left: 1.2em; 
+  margin-top: 0.5em; 
+}
+.rules-block li { 
+  margin-bottom: 0.5em; 
+}
+.rules-block hr { 
+  border: none; 
+  border-top: 1px solid rgba(255,255,255,0.1); 
+  margin: 1.2em 0; 
+}
+.rules-block .highlight { 
+  color: #ff9966; 
+  font-weight: 700; 
+}
+.rules-block strong { 
+  color: #fff; 
+}
+.rules-block em { 
+  color: #ddd; 
+}
+</style>
+
+
+<style>
+/* premium readability for Правила и оплата */
+.rules-block{
+  line-height:1.7;
+  font-size:1.05rem;
+  color:#f2f4ff;
+  background:linear-gradient(180deg, rgba(17,26,44,.55), rgba(15,22,38,.35));
+  border:1px solid rgba(122,162,255,.18);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 8px 24px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.rules-block h4{
+  margin-top:1.4em;
+  color:#87b0ff;
+  font-size:1.18rem;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  letter-spacing:.02em;
+}
+.rules-block h4:first-child{margin-top:.2em}
+.rules-block h4::before{
+  content:"✦";
+  display:inline-grid;
+  place-items:center;
+  width:24px;height:24px;
+  margin-right:8px;
+  border-radius:8px;
+  background:rgba(122,162,255,.14);
+  color:#9cc2ff;
+  border:1px solid rgba(122,162,255,.25);
+  font-size:.9rem;
+  line-height:1;
+}
+.rules-block ol,.rules-block ul{
+  margin:8px 0 0 1.25em;
+}
+.rules-block li{
+  margin:0 0 .55em 0;
+  background:rgba(16,24,40,.35);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;
+  padding:10px 12px;
+  transition:background .2s ease, border-color .2s ease;
+}
+.rules-block li:hover{
+  background:rgba(18,28,50,.5);
+  border-color:rgba(122,162,255,.22);
+}
+.rules-block hr{
+  border:none;
+  border-top:1px dashed rgba(255,255,255,.14);
+  margin:1.1em 0;
+}
+.rules-block strong{color:#fff}
+.rules-block .highlight{color:#ff9966;font-weight:800}
+/* emphasize key numbers within strong if they contain % or ₽ */
+.rules-block strong:has(%), .rules-block strong:has(₽){color:#ffd19a}
+@media (max-width:640px){
+  .rules-block{padding:14px;border-radius:10px}
+  .rules-block h4{font-size:1.08rem}
+  .rules-block li{padding:9px 10px}
+}
+</style>
+
+
+<style>
+/* smooth-anchor-behavior */
+:root { --header-offset: 80px; }
+#company, #insights, #services, #payments, #faq, #delivery, #contacts, #rules {
+  scroll-margin-top: var(--header-offset);
+}
+html { scroll-behavior: smooth; }
+</style>
+
+
+<style>
+.rules-block h4 {
+  font-weight: 700;
+  color: #e67e22; /* тёплый оранжевый */
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
+}
+@media (max-width: 768px) {
+  .rules-block h4 {
+    font-size: 1.05em;
+  }
+}
+</style>
+
+</head>
+<body>
+﻿
+
+
+<noscript></noscript>
+
+<!-- =========================================
+TILDA ZERO-BLOCK — «Документ-Сервис» (v25: mobile fixes + modal typography)
+========================================= -->
+
+
+<div class="drs" id="top" lang="ru">
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader" role="banner">
+    <meta charset="UTF-8">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <div class="wrap row">
+      <a href="#top" class="brand" aria-label="На главную">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path class="shield" d="M24 3l16 6v12c0 10-8 18-16 23-8-5-16-13-16-23V9l16-6z"></path>
+            <path class="check" d="M16 25l6 6 12-12"></path>
+          </svg>
+        </span>
+        <span>Документ-Сервис</span>
+      </a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <a href="#company">О компании</a><a href="#insights">Полезное</a><a href="#services">Услуги</a><a href="#payments">Оплата</a><a href="#faq">FAQ</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div class="rightbox">
+        <a href="tel:+421952287006" class="phone" aria-label="Позвонить">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5c0-1.1.9-2 2-2h2a2 2 0 0 1 2 2v2c0 .7-.4 1.4-1 1.8l-.8.5a16 16 0 0 0 7 7l.5-.8c.4-.6 1.1-1 1.8-1h2a2 2 0 0 1 2 2v2c0 1.1-.9 2-2 2h-1C9.7 21 3 14.3 3 6V5z" stroke="currentColor" stroke-width="1.5"/></svg>
+          +421&nbsp;952&nbsp;287&nbsp;006
+        </a>
+        <a class="btn small cta" href="#contacts" aria-label="Оставить заявку">Оставить заявку</a>
+        <button id="burger" class="burger orange" aria-controls="mobileMenu" aria-expanded="false" aria-label="Открыть меню" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Мобильное меню">
+    <div class="mm-head">
+      <a href="#top" class="brand" style="gap:8px;text-decoration:none">
+        <span class="logo" style="width:28px;height:28px">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path class="shield" d="M24 3l16 6v12c0 10-8 18-16 23-8-5-16-13-16-23V9l16-6z"></path>
+            <path class="check" d="M16 25l6 6 12-12"></path>
+          </svg>
+        </span>
+        <span>Документ-Сервис</span>
+      </a>
+      <button class="mm-close" id="mmClose" aria-label="Закрыть меню">✕</button>
+    </div>
+    <nav class="mm-links">
+      <a href="#company">О компании</a><a href="#insights">Полезное</a><a href="#services">Услуги</a><a href="#payments">Оплата</a><a href="#faq">FAQ</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="mm-contacts">
+      <a href="https://t.me/gosdoc" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none"><path d="M21 4L3 11l6 2 2 6 3-4 4-11z" stroke="currentColor" stroke-width="1.3"/></svg> @gosdoc
+      </a>
+      <a href="https://wa.me/421952287006" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.8 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 9.5c0 3 3.5 5.5 5.5 5.5.6 0 1.3-.2 1.7-.6l.7-.6-2.2-1-.8.7c-.7 0-2.8-2-2.8-2.7l.7-.8-1-2.1-.6.7c-.4.4-.6 1-.6 1.6z" fill="currentColor"/></svg> +421 952 287 006
+      </a>
+      <a href="mailto:info.istrebuem.com" aria-label="Email">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none"><path d="M3 6h18v12H3z" stroke="currentColor" stroke-width="1.3"/><path d="M3 7l9 7 9-7" stroke="currentColor" stroke-width="1.3"/></svg> spravkyexpress@gmail.com
+      </a>
+      <a href="tel:+421952287006" aria-label="Phone">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none"><path d="M3 5c0-1.1.9-2 2-2h2a2 2 0 0 1 2 2v2c0 .7-.4 1.4-1 1.8l-.8.5a16 16 0 0 0 7 7l.5-.8c.4-.6 1.1-1 1.8-1h2a2 2 0 0 1 2 2v2c0 1.1-.9 2-2 2h-1C9.7 21 3 14.3 3 6V5z" stroke="currentColor" stroke-width="1.3"/></svg> +421 952 287 006
+      </a>
+      <a class="btn cta" href="#contacts" style="justify-content:center">Оставить заявку</a>
+    </div>
+  </div>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- ===== CONTENT ===== -->
+  <!-- HERO + COMPANY -->
+  <section id="company">
+    <div class="wrap hero">
+      <div class="accentbar flag" aria-hidden="true"></div>
+      <div class="reveal">
+        <h1>Быстрая и надёжная помощь в получении документов из Российской Федерации для миграционных задач за рубежом</h1>
+        <p class="lead">Консультируем, истребуем и доставляем документы по всему миру</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;justify-content:center">
+          <a class="btn cta" href="#contacts">Оставить заявку</a>
+          <a class="btn" href="#services">Смотреть услуги</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Алгоритм -->
+        <div class="card reveal delay-1" style="background:linear-gradient(180deg,rgba(136,185,255,.10),rgba(136,185,255,.03));border-radius:calc(var(--radius) + 8px)">
+          <h3>АЛГОРИТМ РАБОТЫ</h3>
+          <div class="kpis" style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 14px">
+            <span class="btn small" style="background:#16264a;border-color:#223255">Срок исполнения: от 1 рабочего дня</span>
+            <span class="btn small" style="background:#16264a;border-color:#223255">Гарантия получения*</span>
+            <span class="btn small" style="background:#16264a;border-color:#223255">Поддержка 24/7</span>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="num">1</div><div><strong>Свяжитесь с нами</strong><br><span class="muted">Выберите удобный способ — <a href="#contacts">см. контакты</a> — и сообщите, какую услугу необходимо оказать. Если есть сомнения или вопросы, с радостью проконсультируем.</span></div></div>
+            <div class="step"><div class="num">2</div><div><strong>Проверка документов</strong><br><span class="muted">Проверяем предоставленные данные, оглашаем конкретные сроки получения и стоимость.</span></div></div>
+            <div class="step"><div class="num">3</div><div><strong>Предоплата</strong><br><span class="muted">Вносите предоплату (обычно 30%) любым способом из раздела <a href="#payments">Оплата</a>. Это покрывает минимальные расходы на запуск процесса (см. <a href="#payrules">правила оплаты</a>).</span></div></div>
+            <div class="step"><div class="num">4</div><div><strong>Истребование и легализация</strong><br><span class="muted">Запускаем процесс. По запросу — апостиль/перевод (подробности см. <a href="#faq">FAQ</a>).</span></div></div>
+            <div class="step"><div class="num">5</div><div><strong>Подтверждение готовности</strong><br><span class="muted">Отправляем скан документа в качестве подтверждения.</span></div></div>
+            <div class="step"><div class="num">6</div><div><strong>Финал и доставка</strong><br><span class="muted">Оплата остатка и выбор способа доставки (см. <a href="#delivery">Доставка</a>).</span></div></div>
+          </div>
+          <div class="muted" style="margin-top:12px;font-size:13px">* Если не укладываемся в согласованные сроки по получению документа — документ для вас бесплатно (оплачивается только государственная пошлина).</div>
+        </div>
+
+        <!-- О компании -->
+        <div class="card reveal delay-2">
+          <h3>О КОМПАНИИ</h3>
+          <div class="factgrid">
+            <div class="factitem"><div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h6l4 4v14H7z" stroke="currentColor" stroke-width="1.8"/><path d="M13 3v4h4" stroke="currentColor" stroke-width="1.8"/><path d="M9 11h6M9 14h6M9 17h6" stroke="currentColor" stroke-width="1.6" opacity=".9"/></svg></div><div><span class="txt">Максимально простые и прозрачные этапы истребования</span><span class="sub">Предоставляем полный план и обговариваем точные сроки.</span></div></div>
+            <div class="factitem"><div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 1 1 16 0v6" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="12" width="5" height="7" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="12" width="5" height="7" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M12 19h-2" stroke="currentColor" stroke-width="1.6"/></svg></div><div><span class="txt">Сопровождение и консультация</span><span class="sub">Поясняем каждый шаг, предупреждаем о рисках, если такие существуют, постоянно на связи.</span></div></div>
+            <div class="factitem"><div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 19a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 14.5l1.8 1.8M16.5 18.5l1.8-1.8" stroke="currentColor" stroke-width="1.6"/></svg></div><div><span class="txt">Персональный менеджер</span><span class="sub">Один ответственный специалист от заявки до доставки.</span></div></div>
+            <div class="factitem"><div class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 6-5 11-7 12-2-1-7-6-7-12V6l7-3z" stroke="currentColor" stroke-width="1.8"/><rect x="8.5" y="10.5" width="7" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 10.5V9a2 2 0 0 1 4 0v1.5" stroke="currentColor" stroke-width="1.6"/></svg></div><div><span class="txt">Защита персональных данных</span><span class="sub">Шифрование, ограничение доступа, минимизация хранения.</span></div></div>
+          </div>
+          <p class="muted">Наша компания оказывает оперативную и надежную помощь в получении документов для легализации за рубежом. Мы специализируемся на истребовании архивных документов и справок для ваших нужд за границей.</p>
+          <div style="margin-top:16px"><a href="#contacts" class="btn cta">Бесплатная консультация</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Полезное -->
+  
+  <section id="insights">
+    <div class="wrap">
+      <h2 class="reveal">Полезная информация</h2>
+      <p class="lead reveal delay-1">Подробные юридические памятки и советы. Читайте перед началом оформления — это сэкономит время и снизит риски.</p>
+      <div class="grid-3" style="margin-top:20px">
+        <article class="card reveal">
+          <span class="badge">Информация</span>
+          <h3 style="margin-top:10px">Оригиналы документов</h3>
+          <p class="muted">Мы работаем <strong>только с оригиналами</strong>, выданными уполномоченными органами РФ.</p>
+          <p class="muted"><strong>Проверка подлинности — МВД РФ</strong></p>
+          <ul class="list">
+            <li><strong>Серийный номер в шапке справки</strong> проверяется звонком/официальным письмом в аналитический центр ГУ МВД: достаточно назвать ФИО и номер справки (находится в верхнем правом углу).</li>
+            <li><strong>Следы отрывного талона</strong> слева на справках ГУ МВД — характерный признак бланка строгой отчётности.</li>
+<picture class="service-img">
+  <source srcset="https://i.imgur.com/nyMxZ2m.webp" type="image/webp">
+  <img src="https://i.imgur.com/nyMxZ2m.jpeg" alt="Следы отрывного талона на справке ГУ МВД — пример оригинала" loading="lazy" decoding="async" width="1200" height="800" sizes="(max-width: 640px) 100vw, 66vw">
+</picture>
+          </ul>
+          <p class="muted"><strong>Проверка подлинности — ЗАГС РФ</strong></p>
+          <ul class="list">
+            <li><strong>Уникальный серийный номер</strong> каждого свидетельства/справки — подтверждается по телефону отделения ЗАГС.</li>
+            <li><strong>QR‑код при апостилировании</strong> на обороте: данные вносятся в официальный <strong>электронный реестр ЗАГС РФ</strong>. Сканируете QR‑код — переходите к записи реестра и сверяете сведения.</li>
+
+
+
+<div class="qr-steps" id="qr-steps" data-variant="timeline">
+  <div class="qr-step">
+    <div class="badge" aria-hidden="true">1</div>
+    <h4>Апостилированный документ с QR‑кодом</h4>
+    <div class="imgbox">
+      <img class="qr-img" alt="Апостилированный документ с QR‑кодом" loading="lazy" decoding="async" referrerpolicy="no-referrer" sizes="(max-width:640px) 92vw, 720px" src="https://i.postimg.cc/N0KDs4H9/apostilie.jpg" data-src="https://i.postimg.cc/N0KDs4H9/apostilie.jpg">
+    </div>
+  </div>
+  <div class="qr-step">
+    <div class="badge" aria-hidden="true">2</div>
+    <h4>Сканирование QR‑кода</h4>
+    <div class="imgbox">
+      <img class="qr-img" alt="Сканирование QR‑кода с документа" loading="lazy" decoding="async" referrerpolicy="no-referrer" sizes="(max-width:640px) 92vw, 720px" src="https://i.postimg.cc/MTRYRptz/QR-code.jpg" data-src="https://i.postimg.cc/MTRYRptz/QR-code.jpg">
+    </div>
+  </div>
+  <div class="qr-step">
+    <div class="badge" aria-hidden="true">3</div>
+    <h4>Проверка сведений через гос. реестр ЗАГС</h4>
+    <div class="imgbox">
+      <img class="qr-img" alt="Проверка сведений в официальном реестре ЗАГС РФ" loading="lazy" decoding="async" referrerpolicy="no-referrer" sizes="(max-width:640px) 92vw, 720px" src="https://i.postimg.cc/3wzBdvXL/Registry.jpg" data-src="https://i.postimg.cc/3wzBdvXL/Registry.jpg">
+    </div>
+  </div>
+</div>
+
+</script>
+          </ul>
+          <p class="muted"><em>Апостилирование документов ЗАГС — фактически 100% гарантия оригинальности.</em></p>
+        </article>
+        <article class="card reveal delay-1">
+          <span class="badge">Памятка</span>
+          <h3 style="margin-top:10px">Что такое апостиль и зачем он нужен?</h3>
+          <p class="muted">Апостилирование обычно требует госорган при приёме документов. Чтобы понять, обязателен ли апостиль, уточните требования в органе, куда подаёте документы.</p>
+          <p class="muted"><strong>Апостиль РФ</strong> — стандартная форма подтверждения законности российских официальных документов для стран — участниц <em>Гаагской конвенции 1961&nbsp;г.</em> Штамп удостоверяет подлинность подписи должностного лица, печати и самого документа.</p>
+          <ul class="list">
+            <li>Ставится <strong>только на оригиналы</strong> (дипломы, судебные акты, акты ЗАГС и др.).</li>
+            <li><strong>Заменяет консульскую легализацию</strong> в странах‑участницах Конвенции.</li>
+            <li><strong>Проставляется только в стране выдачи</strong> документа; <strong>бессрочный</strong>, дальнейшая легализация не нужна.</li>
+            <li>В РФ проставляют уполномоченные ведомства: Минюст России, ЗАГС, МВД, ГИБДД и т.д.</li>
+          </ul>
+        </article>
+        <article class="card reveal delay-2">
+          <span class="badge">Совет</span>
+          <h3 style="margin-top:10px">Почему нужно проявить настороженность к выбору компании и работать только с оригинальными документами?</h3>
+          <p class="muted">Подделка государственных документов запрещена — см. <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/eb1160e707f86680589d651351beda77dbbde1f5/" target="_blank" rel="noopener"><strong>ст. 327 УК РФ</strong></a>.</p>
+          <p class="muted"><strong>Как проходит консульская проверка</strong> при сомнениях в подлинности:</p>
+          <ol class="list">
+            <li>Местный гос. орган (миграционная полиция/аналог ЗАГС/университет) имеет право направить запрос в консульство РФ для проверки информации</li>
+            <li>Консульство запрашивает подтверждение в органе выдачи (МВД/ЗАГС/суд) в РФ.</li>
+            <li>Ответ передают инициатору проверки.</li>
+          </ol>
+          <p class="muted"><strong>Возможные последствия</strong>: выдворение, запрет на въезд (в т.ч. в ЕС), возможная уголовная ответственность в РФ. Используйте только официальные каналы.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги -->
+  <section id="services">
+    <div class="wrap">
+      <h2 class="reveal">Услуги</h2>
+      <p class="lead reveal delay-1">Истребуем, легализуем и доставляем. Подберём оптимальный маршрут под вашу ситуацию.</p>
+      <div class="grid-3" style="margin-top:20px">
+        <article class="card reveal">
+          <span class="badge">Топ-запрос</span>
+          <h3 style="margin-top:10px">Справка об отсутствии судимости</h3>
+          <img src="https://i.imgur.com/EwHUfAw.png" alt="Пример справки об отсутствии судимости" class="service-img" loading="lazy" decoding="async" sizes="(max-width: 640px) 100vw, 33vw">
+          <ul class="list" style="margin-top:10px">
+            <li><strong>Стоимость:</strong> <span class="price-tag">от 10&nbsp;000 рублей</span></li>
+            <li><strong>Срок исполнения:</strong> от 3 рабочих дней</li>
+            <li><strong>Доставка:</strong> курьер по миру, трекинг/страхование по запросу</li>
+          </ul>
+          <div style="margin-top:12px"><a href="#contacts" class="btn cta">Заказать</a></div>
+        </article>
+        <article class="card reveal delay-1">
+          <span class="badge">ЗАГС</span>
+          <h3 style="margin-top:10px">Документы из органов ЗАГС</h3>
+          <picture class="service-img"><source srcset="https://i.imgur.com/gIbIywI.webp" type="image/webp"><img class="service-img" src="https://i.imgur.com/gIbIywI.png" alt="ЗАГС — свидетельства и справки" loading="lazy" decoding="async" sizes="(max-width: 640px) 100vw, 33vw" width="1200" height="750"></picture>
+          <div style="display:grid;gap:10px">
+            <div><strong>Виды свидетельств:</strong>
+              <ul class="list" style="margin-top:8px"><li>О рождении</li><li>О заключении брака</li><li>О расторжении брака</li><li>Об установлении отцовства</li><li>О перемене имени</li><li>Об усыновлении/удочерении</li></ul>
+            </div>
+            <div><strong>Справки, акты и выписки:</strong>
+              <ul class="list" style="margin-top:8px">
+                <li><em>Справка о рождении</em> — подтверждение факта рождения/пособий</li>
+                <li><em>Справка о заключении брака</em> — подтверждение семейного положения</li>
+                <li><em>Справка о смерти</em> — для наследства/соцвыплат</li>
+                <li><em>Справка о перемене имени</em> — обновление документов</li>
+                <li><em>Справка об отсутствии брака</em> — для брака за рубежом</li>
+                <li><em>Справка о составе семьи</em> — для льгот/соцпомощи</li>
+              </ul>
+            </div>
+            <ul class="list"><li><strong>Стоимость:</strong> <span class="price-tag">от 15&nbsp;000 рублей</span></li><li><strong>Сроки:</strong> от 1 рабочего дня — после оценки запроса</li></ul>
+          </div>
+          <div style="margin-top:12px"><a href="#contacts" class="btn">Запросить смету</a></div>
+        </article>
+        <article class="card reveal delay-2">
+          <span class="badge">Коррекция записей</span>
+          <h3 style="margin-top:10px">Исправление ошибок в записях ЕГР ЗАГС</h3>
+          <div style="display:grid;gap:10px">
+            <div><strong>Когда актуально:</strong><p class="muted" style="margin:6px 0 0">Опечатки/несоответствия в ФИО, датах/местах, реквизитах актовых записей и др.</p></div>
+            <div><strong>Почему возникают неточности:</strong>
+              <ul class="list" style="margin-top:8px"><li>Оцифровка архивов и ручной ввод</li><li>Человеческий фактор при первичном оформлении</li><li>Е/Ё, дефисы, двойные фамилии, транслитерация</li><li>Миграция/объединение баз, технические сбои</li><li>Неотражённые последующие изменения</li></ul>
+            </div>
+            <div><strong>Как мы помогаем:</strong>
+              <ul class="list" style="margin-top:8px"><li>Анализ документов и выписки из ЕГР ЗАГС</li><li>Подача заявления в ЗАГС (+архивные запросы при необходимости)</li><li>Сопровождение рассмотрения; при отказе — судебная стратегия</li><li>Получение повторных свидетельств/справок и актуальной выписки</li></ul>
+            </div>
+            <div><strong>Что понадобится от вас:</strong>
+              <ul class="list" style="margin-top:8px"><li>Паспорт</li><li>Имеющиеся свидетельства</li><li>Подтверждающие документы (архив/суд — при наличии)</li></ul>
+            </div>
+            <ul class="list"><li><strong>Результат:</strong> исправленная запись и выдача актуальных документов/выписок</li><li><strong>Сроки и стоимость:</strong> по оценке (зависят от объёма)</li></ul>
+          </div>
+          <div style="margin-top:12px"><a href="#contacts" class="btn">Оценить кейс</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <!-- Оплата -->
+  
+
+  <!-- FAQ -->
+  
+<section id="faq">
+  <div class="wrap">
+    <h2 class="faq-title">Частые вопросы и ответы</h2>
+
+    <div class="faq-cards" id="faq-cards">
+      
+      <!-- 0) Нотариально заверенный перевод документов -->
+      <details class="faq-card">
+        <summary class="faq-summary">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20zm0 2c1.7 0 3.2 1.7 4 4H8c.8-2.3 2.3-4 4-4zm-6 8c0-.7.1-1.4.3-2h11.4c.2.6.3 1.3.3 2s-.1 1.4-.3 2H6.3c-.2-.6-.3-1.3-.3-2zm2 4h8c-.8 2.3-2.3 4-4 4s-3.2-1.7-4-4z"/></svg>
+          </span>
+          <span>Нотариально заверенный перевод документов</span>
+          <svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </summary>
+        <div class="faq-content rules-block">
+          <div>
+            <p><span class="accent">Нотариально заверенный перевод</span> — письменный перевод, выполненный профессиональным переводчиком и затем удостоверенный нотариусом. Такой перевод имеет юридическую силу и <u>обязателен</u> для большинства подач в госорганы за границей.</p>
+            <p>Для корректного оформления потребуется <b>судебный переводчик</b>, зарегистрированный в официальном реестре соответствующих стран.</p>
+            <p>Пример: словацкий реестр переводчиков — <a class="link-orange" href="https://www.justice.gov.sk/registre/prekladatelia/?stav_string=zapis&rozhodnyDatum=10.09.2025&pageNum=1&size=10&sortProperty=meno_sort&sortDirection=ASC" target="_blank" rel="noopener nofollow">justice.gov.sk</a>. В каждой стране есть свои аналоги реестров.</p>
+            <p class="mt-12">Мы рекомендуем делать перевод <b>в стране вашего текущего нахождения</b>, потому что:</p>
+            <ul>
+              <li>как правило, это выходит дешевле, чем в Москве;</li>
+              <li>в Москве может не быть судебных переводчиков по требуемому языку.</li>
+            </ul>
+            <p class="mt-12"><span class="accent">Подсказка.</span> Консульства ведут списки официальных судебных переводчиков, соответствующих требованиям для нотариально заверенного перевода. Вы можете запросить список по телефону, e‑mail или при личном визите.</p>
+          </div>
+        </div>
+      </details>
+<!-- 1) Апостиль -->
+      <details class="faq-card">
+        <summary class="faq-summary">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v14H4zM8 20h8M8 8h8M8 12h6"/></svg>
+          </span>
+          <span>Апостилирование документа</span>
+          <svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </summary>
+        <div class="faq-content rules-block">
+          <div>
+            <p class="lead"><span class="accent">Апостиль</span> — это специальный штамп, полностью легализирующий документ. Полную информацию можно посмотреть <a class="link-orange" href="https://istrebuem.com/#insights">здесь</a>.</p>
+            <div class="callout">
+              <span class="ttl">Важно</span>
+              <p>Мы настоятельно рекомендуем запрашивать устную или письменную информацию о надобности апостиля <span class="accent">исключительно у местных государственных учреждений</span> по месту вашего проживания.</p>
+            </div>
+            <p>Например, вы можете уточнить в следующих организациях:</p>
+            <ul>
+              <li>отдел миграционной полиции;</li>
+              <li>аналог ЗАГС по месту проживания;</li>
+              <li>суд и т.д.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2) Данные для старта -->
+      <details class="faq-card">
+        <summary class="faq-summary">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M6 4h12M4 13h16M4 19h10"/></svg>
+          </span>
+          <span>Какие данные нужны для старта?</span>
+          <svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </summary>
+        <div class="faq-content rules-block">
+          <div>
+            <p>Как правило, если это получение какого-либо документа из перечня услуг, то нам потребуются минимальные данные:</p>
+            <ol class="steps">
+              <li><span class="accent">Скан внутреннего паспорта РФ</span> со следующими страницами:
+                <ol>
+                  <li>Главная страница;</li>
+                  <li>Страница с регистрацией;</li>
+                  <li>Страница с семейным положением.</li>
+                </ol>
+              </li>
+              <li>Информация о том, были ли у вас смены фамилии;</li>
+              <li>Были ли у вас ранее зарегистрированные браки на территории РФ.</li>
+            </ol>
+            <p>Данных сведений достаточно для начала и запуска работы по истребованию документа.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 3) Просроченный внутренний паспорт РФ -->
+      <details class="faq-card">
+        <summary class="faq-summary">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h10M4 4h16M18 16l3-3m0 0l-3-3m3 3h-6"/></svg>
+          </span>
+          <span>Что делать, если мой внутренний паспорт РФ просрочен?</span>
+          <svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </summary>
+        <div class="faq-content rules-block">
+          <div>
+            <p><span class="accent">Если внутренний паспорт просрочен</span>, то он считается недействительным.</p>
+            <p>Истребование документа по скан-копии недействительного паспорта <u>НЕВОЗМОЖНО</u>.</p>
+            <p>В большинстве случаев мы можем истребовать документ на основании вашего действительного заграничного паспорта.</p>
+            <p>Для более подробной информации <a class="link-accent" href="#contact">свяжитесь с нами</a>.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 4) Договор -->
+      <details class="faq-card">
+        <summary class="faq-summary">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg>
+          </span>
+          <span>Вы работаете по договору?</span>
+          <svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </summary>
+        <div class="faq-content rules-block">
+          <div>
+            <p>Да, заказчик может запросить договор об оказании услуг. В данном случае ему будет необходимо приехать в наш офис в Москве для подписания договора.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5) Ускорение -->
+      <details class="faq-card">
+        <summary class="faq-summary">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 3l-1 9h8l-9 9 1-9H4z"/></svg>
+          </span>
+          <span>Можно ли ускорить процесс оказания услуги?</span>
+          <svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </summary>
+        <div class="faq-content rules-block">
+          <div>
+            <p>Да, можно. На начальном этапе мы первым делом обговариваем точные сроки получения документа на руки. 
+Если заказчику необходимо истребовать документ какой-либо документ в срочном порядке, то мы непременно поможем.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 6) «Чистая» справка -->
+      <details class="faq-card">
+        <summary class="faq-summary">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6zM9 9h6M9 13h6"/></svg>
+          </span>
+          <span>Можно ли заказать справку без указания судимости?(«чистую справку»)</span>
+          <svg class="faq-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+        </summary>
+        <div class="faq-content rules-block">
+          <div>
+            <p>Нет, нельзя. Мы получаем документы исключительно через государственные органы, которые в свою очередь, основываются на информационном реестре.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+  <!-- Доставка -->
+  <section id="delivery">
+    <div class="wrap">
+      <h2 class="reveal">Доставка документов</h2>
+      <p class="lead reveal delay-1">Оказываем полное содействие в доставке оригиналов по месту фактического проживания клиента.</p>
+
+      <div class="deliveryGrid" style="margin-top:16px">
+        <div class="card reveal">
+          <h3>Как это работает</h3>
+          <ul class="list">
+            <li><strong>Шаг 1.</strong> После готовности документа необходимо подтверждение, требуется ли вам помощь с доставкой за рубеж</li>
+            <li><strong>Шаг 2.</strong> Мы оперативно организуем отправку и передаём вам трек-номер.</li>
+            <li><strong>Результат.</strong> Получение в отделении почтовой связи вашей страны по паспорту/ID.</li>
+          </ul>
+          <p class="muted" style="margin-top:10px">Сопровождаем доставку до вручения, консультируем по таможенным/почтовым требованиям конкретной страны.</p>
+        </div>
+
+        <div class="card reveal delay-1">
+          <h3>Сроки, стоимость и варианты</h3>
+          <div class="delivery-cards">
+            <div class="card" style="background:#0f1626">
+              <div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 9h18" stroke="currentColor" stroke-width="1.6"/><path d="M7 13h4M7 17h4" stroke="currentColor" stroke-width="1.6"/></svg></div>
+              <strong style="display:block;margin-top:8px">Сроки</strong>
+              <div class="muted">Из Москвы в Европу — ориентировочно до 15&nbsp;рабочих дней.*</div>
+            </div>
+            <div class="card" style="background:#0f1626">
+              <div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M10 17v-9h4a3 3 0 1 1 0 6h-4M10 14h4M10 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+              <strong style="display:block;margin-top:8px">Стоимость</strong>
+              <div class="muted">Базовая себестоимость отправки в страны Европы ~ 4&nbsp;000&nbsp;руб. Конкретную стоимость отправки в ваш регион проживания уточните у исполнителя.</div>
+            </div>
+            <div class="card" style="background:#0f1626">
+              <div class="icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12l18-7-6 7 6 7-18-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <strong style="display:block;margin-top:8px">Экспресс</strong>
+              <div class="muted">Для срочных отправок возможно оформление через DHL. Стоимость можно рассчитать в калькуляторе <a href="https://express.dhl.ru/calculator/" target="_blank" rel="noopener nofollow">DHL Russia</a>.</div>
+            </div>
+          </div>
+          <div class="muted" style="margin-top:10px">* Сроки ориентировочные и зависят от почтовых операторов/таможни. Касаемо отправки в другие регионы (вне Европы) уточняйте информацию у исполнителя.</div>
+          <div style="margin-top:12px"><a href="#contacts" class="btn">Уточнить сроки и службы</a></div>
+        </div>
+      </div>
+
+      <div class="card reveal delay-2" style="margin-top:16px">
+        <h3>Гарантии и ответственность</h3>
+        <ul class="list">
+          <li>Предоставляем трек-номер. При необходимости организуем страхование отправления.</li>
+          <li>Расходы по перемещению документов по РФ берём на себя.</li>
+          <li>При возврате/задержке по причинам, не зависящим от нас, оперативно организуем переотправку или предлагаем альтернативный маршрут.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты + форма -->
+  
+<!-- Section: ОПЛАТА -->
+<section id="payments">
+  <div class="wrap">
+    <div class="card">
+      <h2>Информация</h2>
+      <div class="hsub">Способы оплаты и правила</div>
+
+      <div class="list">
+        <!-- 1) Банковская карта (моно) -->
+        <div class="factitem">
+          <div class="fi" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+              <path d="M2.5 9h19"/>
+              <rect x="6.1" y="12.7" width="5.2" height="3.3" rx=".5"/>
+            </svg>
+          </div>
+          <div><strong class="txt">Перевод на карту банка РФ (рубли)</strong></div>
+        </div>
+
+        <!-- 2) SEPA/Банк (моно) -->
+        <div class="factitem">
+          <div class="fi" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-5 9 5z"/>
+              <path d="M4 10v8M20 10v8M4 18h16"/>
+              <path d="M10 12h6M10 14h6"/>
+              <path d="M8.2 13.6c0-1.3 1.1-2.3 2.5-2.3M8.2 16.4c0-1.3 1.1-2.3 2.5-2.3M8.2 14.9h2.9"/>
+            </svg>
+          </div>
+          <div><strong class="txt">Перевод SEPA в евро (европейский счёт)</strong></div>
+        </div>
+
+        <!-- 3) PayPal (брендовые оттенки синего) -->
+        <div class="factitem">
+          <div class="fi" aria-hidden="true">
+            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="#003087" d="M12.6 25h-3.3c-.6 0-1.1-.6-1-.12l2.1-13c.1-.6.6-1 1.2-1H18c3.8 0 6.4 2 6.4 5 0 3.6-2.9 5.7-7.5 5.7h-3.1l-.7 3.42c-.09.52-.55.98-1.09.98Z"/>
+              <path fill="#009cde" d="M15 22.4l.45-2.7h2.6c3.8 0 6.6-1.9 7.2-5 .6 3.7-2.2 7.7-8 7.7H15Z"/>
+            </svg>
+          </div>
+          <div><strong class="txt">PayPal (доллары)</strong></div>
+        </div>
+
+        <!-- 4) USDT (брендовый зелёный) -->
+        <div class="factitem">
+          <div class="fi" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="#26A17B" stroke-width="1.6"/>
+              <path d="M7 7.7h10" stroke="#26A17B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <path d="M9 7.7v2.7c0 1.2 6 1.2 6 0V7.7" stroke="#26A17B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <path d="M12 10.4v6" stroke="#26A17B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div><strong class="txt">USDT (TRC20)</strong></div>
+        </div>
+      </div>
+
+      <div class="callout important">
+        <span class="ttl">Важно</span><br>
+        При оплате в иностранной валюте <strong>стоимость услуг рассчитывается по актуальному курсу ЦБ</strong> на момент создания заявки.
+      </div>
+
+      <details class="faq-card" id="payrules">
+        <summary class="faq-summary">
+          <span class="faq-title">Правила и оплата</span>
+          <svg class="faq-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="faq-content rules-block">
+  <div>
+    <h4>1. Порядок взаимодействия Сторон</h4>
+    <ol>
+      <li>Стороны предварительно согласовывают перечень оказываемых услуг, сроки их исполнения и фиксированную стоимость.</li>
+      <li>Заказчик вносит авансовый платеж в размере <strong>30%</strong> (тридцати процентов) от общей стоимости услуг любым согласованным способом (банковская карта, банковский перевод, криптовалюта).</li>
+      <li>Исполнитель выполняет работы в согласованном объеме и предоставляет Заказчику подтверждение их готовности (скан-копии, фотоматериалы, идентификатор отправления и т.п.).</li>
+      <li>Заказчик производит окончательный расчет (оставшуюся часть стоимости услуг) до момента отправки оригиналов документов. После поступления полной оплаты Исполнитель осуществляет передачу оригиналов в доставку.</li>
+    </ol>
+
+    <hr>
+
+    <h4>2. Условия оплаты</h4>
+    <ol>
+      <li>Предоплата (авансовый платеж) в размере 30% от общей стоимости услуг предназначена для начала работ и покрытия обязательных внешних расходов.</li>
+      <li>Окончательный расчет производится после подтверждения готовности результата и до момента отправки оригиналов документов.</li>
+      <li>Допустимые способы оплаты: банковская карта, банковский перевод, криптовалюта (по предварительному согласованию).</li>
+      <li>По запросу Заказчика Исполнитель предоставляет подтверждающие документы — чек и/или акт выполненных работ.</li>
+    </ol>
+
+    <hr>
+
+    <h4>3. Гарантии сроков</h4>
+    <ol>
+      <li>В случае нарушения Исполнителем согласованных сроков по причинам, зависящим исключительно от Исполнителя, стоимость услуг Исполнителя составляет <strong>0 (ноль) рублей</strong>.</li>
+      <li>В указанном случае Заказчик оплачивает только фактически понесенные внешние расходы (государственные пошлины, нотариальные платежи, услуги курьерских служб и иные документально подтвержденные издержки).</li>
+    </ol>
+
+    <hr>
+
+    <h4>4. Возвраты и невозвратные расходы</h4>
+    <ol>
+      <li>Возврат авансового платежа возможен в случае, если Исполнитель еще не приступил к выполнению работ.</li>
+      <li>В случае, если Исполнитель понес обязательные внешние расходы до момента возврата, сумма таких расходов удерживается из авансового платежа (государственные пошлины, услуги курьера и иные аналогичные издержки).</li>
+    </ol>
+
+    <hr>
+
+    <h4>5. Доставка</h4>
+    <ul>
+      <li>Курьерскими службами (СДЭК, EMS, экспресс-доставка и др.) по действующим тарифам соответствующей службы.</li>
+      <li>Самовывоз Заказчиком — по предварительной договоренности.</li>
+      <li>Международная отправка — возможна, условия согласовываются индивидуально.</li>
+    </ul>
+
+    <hr>
+
+    
+    <h4>6. Порядок предоставления документов и ответственность Заказчика</h4>
+    <p>Исполнитель вправе истребовать у Заказчика дополнительные документы, если такая необходимость обусловлена требованиями государственных органов.</p>
+    <ol>
+      <li>Заказчик обязуется при обращении за услугой по истребованию документов предоставлять полные, достоверные и актуальные сведения.</li>
+      <li>В случае, если Заказчик предоставил недостоверные и (или) неактуальные сведения, в результате чего стало невозможным получение документов на имя Заказчика, уплаченная предоплата за соответствующую услугу возврату не подлежит.</li>
+      <li>Исполнитель не несет ответственности за неполучение Заказчиком запрашиваемых документов по причинам, связанным с предоставлением Заказчиком заведомо неверных сведений либо невыполнением требований государственных органов.</li>
+    </ol>
+
+</div>
+</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* Subtitle under H2 */
+#payments .hsub{margin:-6px 0 12px;color:var(--muted,#cbd5e1);font-size:.95rem}
+
+/* Orange hover (как просили) */
+#payments .factitem{transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease}
+#payments .factitem:hover{border-color:#f97316;box-shadow:0 0 0 2px rgba(249,115,22,.22) inset;transform:translateY(-1px)}
+
+/* Important callout emphasis */
+#payments .callout.important{margin:14px 0 20px;padding:16px 18px;border:2px solid #f97316;border-radius:14px;background:linear-gradient(180deg, rgba(249,115,22,.09), rgba(249,115,22,.05));color:#f3f4f6}
+#payments .callout.important .ttl{display:inline-block;margin-bottom:6px;color:#f97316;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+</style>
+<section id="contacts">
+    <div class="wrap">
+      <h2 class="reveal">Контакты</h2>
+      <p class="lead reveal delay-1">Ответим в мессенджере в течение рабочего дня.</p>
+      <p class="muted">Выберите удобный способ — см. контакты — и сообщите, какую услугу необходимо оказать. Если есть сомнения или вопросы, быстро проведем консультацию.</p>
+
+      <div class="card apply-form reveal" id="applyCard">
+        <h3>Оставить заявку</h3>
+        <div class="progress"><div class="bar" id="formProg" style="width:50%"></div></div>
+        <div class="stepper" aria-hidden="true"><span class="dot active" id="dot1"></span><span class="dot" id="dot2"></span></div>
+
+        <form id="applyForm"  action="https://formsubmit.co/spravkyexpress@gmail.com" method="POST">
+          <!-- STEP 1 -->
+          <div class="step-pane active" data-step="1">
+            <div class="twocol">
+              <div class="field"><label for="aname">Ваше имя *</button><input id="aname" type="text" placeholder="Например: Анна" required maxlength="40" autocomplete="name"><div class="err" id="err-name-apply">Укажите имя (2–40 символов).</div></div>
+              <div class="field"><label for="acontact">Контакт для связи *</button><input id="acontact" type="text" placeholder="@gosdoc (Telegram) / WhatsApp / Email" required maxlength="80" autocomplete="email"><div class="err" id="err-contact-apply">Укажите контакт (3–80 символов).</div></div>
+            </div>
+            <div class="actions" style="margin-top:10px"><button type="button" class="btn cta" id="nextStep">Далее</button></div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step-pane" data-step="2">
+            <div class="field"><label for="amsg">Коротко опишите задачу *</button><textarea id="amsg" placeholder="Какие документы нужны, страна, сроки" required maxlength="700"></textarea><div class="err" id="err-text-apply">Опишите задачу подробнее (минимум 10 символов).</div></div>
+            <label class="agree"><input id="aagree" type="checkbox" required> <span role="presentation">Согласен с <a href="#payrules">условиями оферты</a> и <a href="#privacy">политикой конфиденциальности</a>.</span></label>
+            <div class="err" id="err-apply" aria-live="polite"></div>
+            <div class="actions"><button type="button" class="btn" id="prevStep">Назад</label> <button class="btn cta" type="submit">Отправить заявку</button></div>
+          </div>
+          <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_subject" value="Новая заявка с сайта Документ‑Сервис">
+</form>
+      </div>
+
+      <div class="contacts" style="margin-top:16px">
+        <a class="contact reveal" href="https://t.me/gosdoc" target="_blank" rel="noopener"><div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5c0-1.1.9-2 2-2h2a2 2 0 0 1 2 2v2c0 .7-.4 1.4-1 1.8l-.8.5a16 16 0 0 0 7 7l.5-.8c.4-.6 1.1-1 1.8-1h2a2 2 0 0 1 2 2v2c0 1.1-.9 2-2 2h-1C9.7 21 3 14.3 3 6V5z" stroke="currentColor" stroke-width="1.6"/></svg></div><div><strong>Telegram</strong><div class="muted">@gosdoc</div></div></a>
+        <a class="contact reveal delay-1" href="https://wa.me/421952287006" target="_blank" rel="noopener"><div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 9.5c0 3 3.5 5.5 5.5 5.5.6 0 1.3-.2 1.7-.6l.7-.6-2.2-1-.8.7c-.7 0-2.8-2-2.8-2.7l.7-.8-1-2.1-.6.7c-.4.4-.6 1-.6 1.6z" fill="currentColor"/></svg></div><div><strong>WhatsApp</strong><div class="muted">+421 952 287 006</div></div></a>
+        <a class="contact reveal delay-2" href="mailto:spravkyexpress@gmail.com"><div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18v12H3z" stroke="currentColor" stroke-width="1.3"/><path d="M3 7l9 7 9-7" stroke="currentColor" stroke-width="1.3"/></svg></div><div><strong>Email</strong><div class="muted">spravkyexpress@gmail.com</div></div></a>
+        <a class="contact reveal" href="https://www.facebook.com/agencyxfact" target="_blank" rel="noopener"><div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1z" fill="currentColor"/></svg></div><div><strong>Facebook</strong><div class="muted">/agencyxfact</div></div></a>
+        <div class="contact reveal delay-1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5c0-1.1.9-2 2-2h2a2 2 0 0 1 2 2v2c0 .7-.4 1.4-1 1.8l-.8.5a16 16 0 0 0 7 7l.5-.8c.4-.6 1.1-1 1.8-1h2a2 2 0 0 1 2 2v2c0 1.1-.9 2-2 2h-1C9.7 21 3 14.3 3 6V5z" stroke="currentColor" stroke-width="1.3"/></svg></div><div><strong>Телефон</strong><div class="muted"><a href="tel:+421952287006" style="color:inherit;text-decoration:none">+421 952 287 006</a></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Безопасность -->
+  <section id="security">
+    <div class="wrap">
+      <h2 class="reveal">Безопасность и защита персональных данных</h2>
+      <p style="margin-top:12px">Мы гарантируем своим клиентам надёжную защиту персональных данных на основании <a href="http://www.consultant.ru/document/cons_doc_LAW_61801/" target="_blank" rel="noopener nofollow">Федерального закона №152 «О защите персональных данных»</a>.</p>
+      <ul class="compliance-list" style="margin-top:12px">
+        <li>Доступ к документации имеется только у исполнителя и сотрудников государственных учреждений.</li>
+        <li>Мы делаем всего лишь одну скан‑копию для истребования документа. По факту готовности документа все скан‑копии уходят в главный архив государственного учреждения (МВД, ЗАГС).</li>
+        <li>Передачу документов курьерам осуществляем исключительно в запечатанном конверте.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <section style="padding:28px 0;border-top:1px solid var(--line)">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:center;text-align:center">
+      <div class="muted">
+        © 2022–2025 <a href="https://www.facebook.com/agencyxfact" target="_blank" rel="noopener nofollow">Fact Agency</a> | © 2025 Документ‑Сервис — Истребование и легализация документов
+      </div>
+      <div class="muted" style="font-size:12px;line-height:1.45;max-width:900px">
+        Все права защищены. Любое копирование и использование материалов, подборки материалов и других элементов сайта допускаются лишь с согласия правообладателя и со ссылкой на источник заимствования: <a href="https://istrebuem.ru">istrebuem.ru</a> // <a href="https://istrebuem.com">istrebuem.com</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Sticky CTA (mobile) -->
+<div class="sticky-cta" id="stickyCta" aria-hidden="false">
+  <a class="btn cta" href="#contacts" aria-label="Оставить заявку">Оставить заявку</a>
+  <a href="tel:+421952287006" class="phone" aria-label="Позвонить" style="display:none">Позвонить</a>
+</div>
+
+<!-- ToTop & toast -->
+<a href="#top" class="totop" id="totop"><span class="btn small">↑ Наверх</span></a>
+<div class="toast" id="toast" role="status" aria-live="polite">Спасибо! Отправлено.</div>
+
+<!-- MODALS -->
+<div class="modal legal-modal" id="payrulesModal" aria-hidden="true" role="dialog" aria-label="Правила оплаты и гарантии">
+  <div class="panel">
+    <header><strong>Правила оплаты и гарантии (публичная оферта)</strong><button class="close" aria-label="Закрыть">✕</button></header>
+    <div class="content">
+      <p>Ключевые условия оказания услуг. Полная редакция оферты предоставляется перед оплатой.</p>
+      <ol class="legal-list">
+        <li><strong>Предмет.</strong> Оказание услуг по истребованию/легализации/доставке документов. Заказчик предоставляет правдивые сведения, принимает и оплачивает услуги.</li>
+        <li><strong>Порядок оплаты.</strong> Предоплата — <u>30%</u> (если иное не согласовано). Остаток — после подтверждения готовности (скан/акт), до отправки оригиналов.</li>
+        <li><strong>Невозвратные расходы.</strong> При отказе со стороны Заказчика после запуска работ — возврат денежных средств не возвращается. Предоплата лишь частично покрывает фактические расходы компании ( Оплата гос.пошлины, услуги курьера, процесс по оформлении документации .</li>
+        <li><strong>Гарантия получения.</strong> При нарушении сроков по вине Исполнителя итоговая стоимость = 0&nbsp;рублей (оплачиваются только гос. пошлины). Условие не действует при наличинии системных ошибок со стороны МВД/ЗАГС и т.д.</li>
+        <li><strong>KYC/AML.</strong> Возможен запрос документов для идентификации; при нарушениях работы/платежи приостанавливаются.</li>
+        <li><strong>Персональные данные.</strong> Минимизация и защита, передача третьим запрещена, за исключением работников гос. отделов.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="modal legal-modal" id="privacyModal" aria-hidden="true" role="dialog" aria-label="Политика конфиденциальности">
+  <div class="panel">
+    <header><strong>Политика конфиденциальности (выжимка)</strong><button class="close" aria-label="Закрыть">✕</button></header>
+    <div class="content">
+      <p>Мы обрабатываем персональные данные в объёме, необходимом для оказания услуг. Мы гарантируем своим клиентам надёжную защиту персональных данных на основании Федерального закона №152 «О защите персональных данных». Храним данные ограниченно по сроку, обеспечиваем технические и организационные меры безопасности.</p>
+    </div>
+  </div>
+</div>
+
+<!-- COOKIE -->
+<div id="cookieBackdrop" aria-hidden="true"></div>
+<div style="display:none!important;display:none" class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Соглашение на использование cookies">
+  <div style="flex:1;min-width:220px">
+    Мы используем cookies для работы сайта, аналитики и улучшения сервиса. Подробнее — <a href="#privacy">политика конфиденциальности</a>.
+    <div class="actions"><button type="button" id="cookie-accept">Ок</button>Ок</button><button class="btn cta" id="cookieAccept">Принять</button><button class="btn" id="cookieDecline">Отклонить</button></div>
+  </div>
+</div>
+
+<!-- Hidden Tilda forms (fallback) -->
+<iframe name="tilda_sink" style="display:none"></iframe>
+<form id="tildaLead" class="t-form js-form-proccess" target="tilda_sink" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden">
+  <div class="t-form__inputsbox">
+    <div class="t-input-group"><input type="text" name="Имя"></div>
+    <div class="t-input-group"><input type="text" name="Контакт"></div>
+    <div class="t-input-group"><textarea name="Сообщение"></textarea></div>
+    <input type="hidden" name="tildaspec-formname" value="Заявка: Документ-Сервис">
+  </div>
+  <div class="t-form__submit"><button type="submit">Send</button></div>
+</form>
+<form id="tildaReview" class="t-form js-form-proccess" target="tilda_sink" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden">
+  <div class="t-form__inputsbox">
+    <div class="t-input-group"><input type="text" name="Имя"></div>
+    <div class="t-input-group"><input type="text" name="Страна"></div>
+    <div class="t-input-group"><textarea name="Отзыв"></textarea></div>
+    <input type="hidden" name="tildaspec-formname" value="Отзыв: Документ-Сервис">
+  </div>
+  <div class="t-form__submit"><button type="submit">Send</button></div>
+</form>
+
+<!-- JSON-LD -->
+
+
+
+
+
+
+<script id="bundle-js" defer>(function(){try{document.documentElement.classList.remove("no-js");}catch(e){}})();;const TG={token:"",chat:null};;;document.querySelectorAll('#qr-steps .qr-img').forEach(function(img){var url=img.getAttribute('data-src');if(url)img.src=url;});(function(){const form=document.getElementById('applyForm');if(!form)return;const nEl=document.getElementById('aname');const cEl=document.getElementById('acontact');const mEl=document.getElementById('amsg');const gEl=document.getElementById('aagree');const eAll=document.getElementById('err-apply');const eN=document.getElementById('err-name-apply');const eC=document.getElementById('err-contact-apply');const eM=document.getElementById('err-text-apply');const vlen=(s,min,max)=>{const n=(s||'').replace(/\s+/g,' ').trim().length;return n>=min&&n<=max;};const mark=(el,ok,err)=>{if(!el)return;el.classList.toggle('invalid',!ok);el.setAttribute('aria-invalid',String(!ok));if(err)err.style.display=ok?'none':'block';};if(!form.__ds_bind_guard__){form.__ds_bind_guard__=true;form.addEventListener('submit',async function(e){e.preventDefault();const okN=vlen(nEl&&nEl.value,2,40);const okC=vlen(cEl&&cEl.value,3,80);const okM=vlen(mEl&&mEl.value,10,700);const okG=!!(gEl&&gEl.checked);mark(nEl,okN,eN);mark(cEl,okC,eC);mark(mEl,okM,eM);if(eAll)eAll.style.display='none';if(!(okN&&okC&&okM&&okG)){const msgs=[];if(!okM)msgs.push('Опишите задачу(≥10 символов)');if(!okG)msgs.push('Подтвердите согласие');if(!okN||!okC)msgs.push('Проверьте имя и контакт');if(eAll){eAll.textContent=msgs.join(' • ');eAll.style.display='block';}return false;}try{if(typeof sendTelegram==='function'){const payload={'Имя':nEl.value.trim(),'Контакт':cEl.value.trim(),'Сообщение':mEl.value.trim(),'Страница':location.href};const tgOk=await sendTelegram(payload);if(!tgOk&&typeof tildaSendLead==='function')tildaSendLead(payload);if(typeof sendEmail==='function')sendEmail(payload,'Новая заявка — Документ-Сервис');}}catch(_){}try{form.reset();const step1=form.querySelector('[data-step="1"]');const step2=form.querySelector('[data-step="2"]');if(step1&&step2){step2.classList.remove('active');step1.classList.add('active');}}catch(_){}if(typeof showToast==='function')showToast('Ваш запрос был успешно отправлен. В ближайшее время наш менеджер свяжется с вами.');return false;},{capture:true});}})();<script id="ext-mobile-blank-links">(function(){const isMobile=(()=>{try{if(window.matchMedia&&window.matchMedia('(max-width:768px)').matches)return true;return/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);}catch(_){return false;}})();const apply=()=>{document.querySelectorAll('a.ext-mobile-blank').forEach(a=>{if(isMobile){a.setAttribute('target','_blank');a.setAttribute('rel','noopener');}else{if(a.getAttribute('data-force-blank')!=='1'){a.removeAttribute('target');a.removeAttribute('rel');}}});};if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',apply,{once:true});}else{apply();}})();;{"@context":"https:;{"@context":"https:;{"@context":"https:{"@type":"Question","name":"Что такое апостиль и когда он нужен?","acceptedAnswer":{"@type":"Answer","text":"Апостиль — упрощённая форма легализации документов по Гаагской конвенции 1961 года;принимается в странах-участниках. В иных случаях нужна консульская легализация."}},{"@type":"Question","name":"Какие данные нужны для старта?","acceptedAnswer":{"@type":"Answer","text":"Минимально:ФИО/дата/место события,тип документа,страна использования. Остальное подскажем после оценки."}},{"@type":"Question","name":"Вы работаете по договору?","acceptedAnswer":{"@type":"Answer","text":"Да,фиксируем сроки,этапы и стоимость. Предоставляем счёт/акт/инвойс."}}]};const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>Array.from(c.querySelectorAll(s));$('#year').textContent=new Date().getFullYear();(function(){const header=$('#siteHeader');const setH=()=>document.documentElement.style.setProperty('--headerH',(header?header.getBoundingClientRect().height:86)+'px');const onScroll=()=>{(window.scrollY>20)?header.classList.add('shrink'):header.classList.remove('shrink');setH();};window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',setH,{passive:true});onScroll();})();(function(){const items=$$('.reveal');if(!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('is-visible'));return;}const io=new IntersectionObserver((entries,obs)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px-40px 0px'});items.forEach(el=>io.observe(el));})();(function(){const burger=$('#burger'),mm=$('#mobileMenu'),closeBtn=$('#mmClose'),overlay=$('#overlay');const open=()=>{mm.classList.add('open');overlay.classList.add('show');burger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';};const close=()=>{mm.classList.remove('open');overlay.classList.remove('show');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';};burger&&burger.addEventListener('click',open);closeBtn&&closeBtn.addEventListener('click',close);overlay&&overlay.addEventListener('click',close);window.addEventListener('keydown',(e)=>{if(e.key==='Escape')close();});$$('#mobileMenu a[href^="#"]').forEach(a=>a.addEventListener('click',close));})();(function(){const btn=document.getElementById('totop');if(!btn)return;btn.addEventListener('click',function(e){if(btn.getAttribute('href')==='#top'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}});const mq=window.matchMedia('(max-width:768px)');const update=()=>{if(mq.matches){btn.classList.add('show');}else{const scrolled=window.scrollY>120;btn.classList.toggle('show',scrolled);}};window.addEventListener('scroll',update,{passive:true});mq.addEventListener?mq.addEventListener('change',update):mq.addListener(update);update();})();(function(){function openModal(el){el.classList.add('open');el.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}function closeModal(el){el.classList.remove('open');el.setAttribute('aria-hidden','true');document.body.style.overflow='';}$$('a[href="#payrules"]').forEach(a=>a.addEventListener('click',(e)=>{e.preventDefault();openModal($('#payrulesModal'));}));$$('a[href="#privacy"]').forEach(a=>a.addEventListener('click',(e)=>{e.preventDefault();openModal($('#privacyModal'));}));$$('.modal .close').forEach(btn=>btn.addEventListener('click',()=>closeModal(btn.closest('.modal'))));$$('.modal').forEach(m=>m.addEventListener('click',(e)=>{if(e.target===m)closeModal(m);}));})();function showToast(msg,dur=2600){const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(()=>{t.classList.remove('show');t.textContent='Спасибо!Отправлено.';},dur);}function sendEmail(data,subject){const f=document.createElement('form');f.action='https:f.method='POST';f.target='tilda_sink';f.style.display='none';const add=(n,v)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i);};Object.entries(data).forEach(([k,v])=>add(k,v));add('_subject',subject||'Новая заявка — Документ-Сервис');add('_captcha','false');document.body.appendChild(f);f.submit();setTimeout(()=>f.remove(),1200);}function tildaSendLead(payload){const f=$('#tildaLead');if(!f)return false;f.querySelector('input[name="Имя"]').value=payload['Имя']||'';f.querySelector('input[name="Контакт"]').value=payload['Контакт']||'';f.querySelector('textarea[name="Сообщение"]').value=payload['Сообщение']||'';(f.requestSubmit?f.requestSubmit():f.submit());return true;}async function sendTelegram(payload){const token=TG.token,chat=TG.chat;if(!token||!chat)return false;const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));const text=Object.entries(payload).filter(([_,v])=>v).map(([k,v])=>`<b>${k}:</b>${esc(v)}`).join('\n');const url=`https:try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text,parse_mode:'HTML',disable_web_page_preview:true})});if(r.ok)return true;}catch(_){}try{const u=`${url}?chat_id=${encodeURIComponent(chat)}&parse_mode=HTML&disable_web_page_preview=true&text=${encodeURIComponent(text)}`;const r2=await fetch(u,{method:'GET'});if(r2.ok)return true;const img=new Image();img.src=u;await new Promise(res=>{const t=setTimeout(res,1400);img.onload=()=>{clearTimeout(t);res()};img.onerror=()=>{clearTimeout(t);res()}});return true;}catch(_){return false}}(function(){const form=$('#applyForm');const step1=form.querySelector('[data-step="1"]'),step2=form.querySelector('[data-step="2"]');const nextBtn=$('#nextStep'),prevBtn=$('#prevStep');const bar=$('#formProg'),dot1=$('#dot1'),dot2=$('#dot2');const nEl=$('#aname'),cEl=$('#acontact'),mEl=$('#amsg'),gEl=$('#aagree');const eAll=$('#err-apply'),eN=$('#err-name-apply'),eC=$('#err-contact-apply'),eM=$('#err-text-apply');const vlen=(s,min,max)=>{const n=(s||'').replace(/\s+/g,' ').trim().length;return n>=min&&n<=max;};const mark=(el,ok,err)=>{el.classList.toggle('invalid',!ok);el.setAttribute('aria-invalid',String(!ok));if(err)err.style.display=ok?'none':'block';};const toStep=n=>{if(n===1){step1.classList.add('active');step2.classList.remove('active');bar.style.width='50%';dot1.classList.add('active');dot2.classList.remove('active');}else{step1.classList.remove('active');step2.classList.add('active');bar.style.width='100%';dot1.classList.add('active');dot2.classList.add('active');}const offs=Math.max(80,parseInt(getComputedStyle(document.documentElement).getPropertyValue('--headerH'))||86);window.scrollTo({top:$('#applyCard').offsetTop-offs,behavior:'smooth'});};nextBtn.addEventListener('click',()=>{const okN=vlen(nEl.value,2,40),okC=vlen(cEl.value,3,80);mark(nEl,okN,eN);mark(cEl,okC,eC);if(okN&&okC){eAll.style.display='none';toStep(2);}else{eAll.textContent='Заполните поля вверху.';eAll.style.display='block';}});prevBtn.addEventListener('click',()=>{eAll.style.display='none';toStep(1);});form.addEventListener('submit',async(e)=>{e.preventDefault();const okN=vlen(nEl.value,2,40),okC=vlen(cEl.value,3,80),okM=vlen(mEl.value,10,700),okG=!!gEl.checked;mark(nEl,okN,eN);mark(cEl,okC,eC);mark(mEl,okM,eM);eAll.style.display='none';if(!(okN&&okC&&okM&&okG)){const msgs=[];if(!okM)msgs.push('Опишите задачу(≥10 симв.)');if(!okG)msgs.push('Отметьте согласие');if(!okN||!okC)msgs.push('Проверьте имя и контакт');eAll.textContent=msgs.join(' • ');eAll.style.display='block';return;}const payload={'Имя':nEl.value.trim(),'Контакт':cEl.value.trim(),'Сообщение':mEl.value.trim(),'Страница':location.href};const tgOk=await sendTelegram(payload);if(!tgOk)tildaSendLead(payload);sendEmail(payload,'Новая заявка — Документ-Сервис');form.reset();toStep(1);showToast('Ваш запрос был успешно отправлен. В ближайшее время наш менеджер свяжется с вами.');});})();;(function(){function $(s,root){return(root||document).querySelector(s);}function $all(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s));}function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();}ready(function(){try{var btn=$('#burger')||document.querySelector('[aria-controls="mobileMenu"]');var menu=$('#mobileMenu')||document.querySelector('.mobile-menu');var overlay=$('#overlay');if(!btn||!menu)return;function open(){menu.classList.add('open');if(overlay){overlay.classList.add('show');}document.body.style.overflow='hidden';btn.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false');}function close(){menu.classList.remove('open');if(overlay){overlay.classList.remove('show');}document.body.style.overflow='';btn.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');}btn.addEventListener('click',function(){if(menu.classList.contains('open'))close();else open();});if(overlay){overlay.addEventListener('click',close);}document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});$all('#mobileMenu a,.mobile-menu a').forEach(function(a){a.addEventListener('click',close);});}catch(e){}});})();;(function(){function $(s,root){return(root||document).querySelector(s);}function $all(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s));}function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();}ready(function(){try{var form=$('#applyForm');if(!form)return;var panes=$all('.step-pane',form);var next=$('#nextStep',form),prev=$('#prevStep',form);var bar=$('#formProg',form);var dot1=$('#dot1'),dot2=$('#dot2');function show(i){for(var k=0;k<panes.length;k++){panes[k].style.display=(k===i?'block':'none');}if(bar)bar.style.width=(i===0?'50%':'100%');if(dot1)dot1.classList.toggle('active',i===0);if(dot2)dot2.classList.toggle('active',i===1);}function valid1(){var name=$('#aname',form),contact=$('#acontact',form);var ok=true;if(name&&(!name.value||name.value.trim().length<2))ok=false;if(contact&&(!contact.value||contact.value.trim().length<3))ok=false;return ok;}if(next){next.addEventListener('click',function(){if(valid1())show(1);else alert('Пожалуйста,заполните имя и контакт.');});}if(prev){prev.addEventListener('click',function(){show(0);});}if(panes.length){show(0);}}catch(e){}});})();async function sendTelegram(payload){try{const res=await fetch('/api/telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!res.ok)throw new Error('tg_bad_status_'+res.status);return await res.json().catch(()=>({ok:true}));}catch(e){console.error('TG endpoint failed:',e);throw e;}}(function(){const burger=document.getElementById('burger');const menu=document.getElementById('mobileMenu');if(!burger||!menu)return;let lastFocus=null;function openMenu(){lastFocus=document.activeElement;menu.hidden=false;burger.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false');const f=menu.querySelectorAll('a,button,input,select,textarea,[tabindex]:not([tabindex="-1"])');if(f.length)f[0].focus();}function closeMenu(){menu.hidden=true;burger.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true');if(lastFocus)try{lastFocus.focus()}catch{}}burger.addEventListener('click',()=>{const ex=burger.getAttribute('aria-expanded')==='true';ex?closeMenu():openMenu();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&burger.getAttribute('aria-expanded')==='true')closeMenu();});})();</script>
+
+<!-- === Auto-injected: menu + form handlers, hidden fallbacks, toast === -->
+<div id="toast" class="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1a31;color:#fff;border:1px solid rgba(255,255,255,.15);padding:10px 14px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:10004">Спасибо! Отправлено.</div>
+<iframe name="tilda_sink" style="display:none"></iframe>
+<form id="tildaLead" target="tilda_sink" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden">
+  <input type="text" name="Имя">
+  <input type="text" name="Контакт">
+  <textarea name="Сообщение"></textarea>
+  <input type="hidden" name="tildaspec-formname" value="Заявка: Документ-Сервис">
+  <button type="submit">Send</button>
+</form>
+
+<script>
+// === helpers ===
+window.$ = window.$ || ((s,root=document)=>root.querySelector(s));
+window.$$ = window.$$ || ((s,root=document)=>Array.from(root.querySelectorAll(s)));
+
+// === Mobile menu ===
+(function(){
+  const burger=$('#burger'), mm=$('#mobileMenu'), closeBtn=$('#mmClose'), overlay=$('#overlay') || (function(){
+    const d=document.createElement('div'); d.id='overlay'; d.className='overlay'; document.body.appendChild(d); return d;
+  })();
+  const open=()=>{ if(!mm) return; mm.classList.add('open'); overlay.classList.add('show'); burger&&burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; };
+  const close=()=>{ if(!mm) return; mm.classList.remove('open'); overlay.classList.remove('show'); burger&&burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; };
+  burger&&burger.addEventListener('click',open);
+  closeBtn&&closeBtn.addEventListener('click',close);
+  overlay&&overlay.addEventListener('click',close);
+  window.addEventListener('keydown',(e)=>{ if(e.key==='Escape') close(); });
+  $$('#mobileMenu a[href^="#"]').forEach(a=>a.addEventListener('click',close));
+})();
+
+// === Toast ===
+function showToast(msg,dur=2600){
+  const t=$('#toast'); if(!t) return;
+  t.textContent=msg||'Спасибо! Отправлено.'; t.style.opacity='1'; t.style.pointerEvents='auto'; t.style.transform='translateX(-50%) translateY(-4px)';
+  setTimeout(()=>{t.style.opacity='0'; t.style.pointerEvents='none'; t.style.transform='translateX(-50%)';}, dur);
+}
+
+// === Email fallback (FormSubmit) ===
+function sendEmail(data,subject){
+  try{
+    const f=document.createElement('form');
+    f.action='https://formsubmit.co/spravkyexpress@gmail.com';
+    f.method='POST'; f.target='tilda_sink'; f.style.display='none';
+    const add=(n,v)=>{const i=document.createElement('input'); i.type='hidden'; i.name=n; i.value=v; f.appendChild(i);};
+    Object.entries(data).forEach(([k,v])=>add(k,v));
+    add('_subject',subject||'Новая заявка — Документ-Сервис'); add('_captcha','false');
+    document.body.appendChild(f); f.submit(); setTimeout(()=>f.remove(),1200);
+  }catch(e){ console.warn('sendEmail fallback error', e); }
+}
+
+// === Tilda fallback ===
+function tildaSendLead(payload){
+  const f=$('#tildaLead'); if(!f) return false;
+  const n=f.querySelector('input[name="Имя"]'), c=f.querySelector('input[name="Контакт"]'), m=f.querySelector('textarea[name="Сообщение"]');
+  if(n) n.value=payload['Имя']||''; if(c) c.value=payload['Контакт']||''; if(m) m.value=payload['Сообщение']||'';
+  (f.requestSubmit?f.requestSubmit():f.submit());
+  return true;
+}
+
+// === Telegram primary ===
+window.TG = window.TG || { token:'', chat:'' };
+async function sendTelegram(payload){
+  const token=TG.token, chat=TG.chat; if(!token||!chat) return false;
+  const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+  const text=Object.entries(payload).filter(([_,v])=>v).map(([k,v])=>`<b>${k}:</b> ${esc(v)}`).join('\\n');
+  const url=`https://api.telegram.org/bot${token}/sendMessage`;
+  try{
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text,parse_mode:'HTML',disable_web_page_preview:true})});
+    if(r.ok) return true;
+  }catch(e){}
+  try{
+    const u=`${url}?chat_id=${encodeURIComponent(chat)}&parse_mode=HTML&disable_web_page_preview=true&text=${encodeURIComponent(text)}`;
+    const r2=await fetch(u,{method:'GET'}); if(r2.ok) return true;
+  }catch(e){}
+  return false;
+}
+
+// === Apply form (two-step) ===
+(function(){
+  const form=$('#applyForm'); if(!form) return;
+  const step1=form.querySelector('[data-step="1"]'), step2=form.querySelector('[data-step="2"]');
+  const nextBtn=$('#nextStep'), prevBtn=$('#prevStep');
+  const bar=$('#formProg'), dot1=$('#dot1'), dot2=$('#dot2');
+  const nEl=$('#aname'), cEl=$('#acontact'), mEl=$('#amsg'), gEl=$('#aagree');
+  const eAll=$('#err-apply'), eN=$('#err-name-apply'), eC=$('#err-contact-apply'), eM=$('#err-text-apply');
+
+  const vlen=(s,min,max)=>{const n=(s||'').replace(/\\s+/g,' ').trim().length; return n>=min && n<=max;};
+  const mark=(el,ok,err)=>{if(!el) return; el.classList.toggle('invalid',!ok); el.setAttribute('aria-invalid',String(!ok)); if(err) err.style.display=ok?'none':'block';};
+  const toStep=n=>{
+    if(!step1||!step2) return;
+    if(n===1){ step1.classList.add('active'); step2.classList.remove('active'); if(bar) bar.style.width='50%'; dot1&&dot1.classList.add('active'); dot2&&dot2.classList.remove('active'); }
+    else{ step1.classList.remove('active'); step2.classList.add('active'); if(bar) bar.style.width='100%'; dot1&&dot1.classList.add('active'); dot2&&dot2.classList.add('active'); }
+    const card=document.getElementById('applyCard'); if(card){ window.scrollTo({ top:card.offsetTop-96, behavior:'smooth' }); }
+  };
+
+  nextBtn && nextBtn.addEventListener('click', ()=>{
+    const okN=vlen(nEl && nEl.value,2,40), okC=vlen(cEl && cEl.value,3,80);
+    mark(nEl,okN,eN); mark(cEl,okC,eC);
+    if(okN&&okC){ if(eAll) eAll.style.display='none'; toStep(2); }
+    else{ if(eAll){ eAll.textContent='Заполните поля вверху.'; eAll.style.display='block'; } }
+  });
+  prevBtn && prevBtn.addEventListener('click', ()=>{ if(eAll) eAll.style.display='none'; toStep(1); });
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const okN=vlen(nEl && nEl.value,2,40), okC=vlen(cEl && cEl.value,3,80), okM=vlen(mEl && mEl.value,10,700), okG=!!(gEl && gEl.checked);
+    mark(nEl,okN,eN); mark(cEl,okC,eC); mark(mEl,okM,eM);
+    if(!(okN&&okC&&okM&&okG)){
+      const msgs=[]; if(!okM) msgs.push('Опишите задачу (≥10)'); if(!okG) msgs.push('Подтвердите согласие'); if(!okN||!okC) msgs.push('Проверьте имя и контакт');
+      if(eAll){ eAll.textContent=msgs.join(' • '); eAll.style.display='block'; } return;
+    }
+    const payload={'Имя':(nEl.value||'').trim(),'Контакт':(cEl.value||'').trim(),'Сообщение':(mEl.value||'').trim(),'Страница':location.href};
+    let ok=false;
+    try{ ok = await sendTelegram(payload); }catch(_){ ok=false; }
+    if(!ok){ tildaSendLead(payload); }
+    sendEmail(payload,'Новая заявка — Документ-Сервис');
+    try{ form.reset(); }catch(_){}
+    toStep(1); showToast('Ваш запрос отправлен. Мы свяжемся в мессенджере.');
+  });
+})();
+</script>
+<!-- === /Auto-injected === -->
+
+
+<!-- injected: connect header button 'Оплата' to accordion -->
+<script>
+(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  function openPayments(){
+    const det=document.getElementById('payrules'); if(!det) return;
+    det.open = true;
+    const y = det.getBoundingClientRect().top + window.pageYOffset - 96;
+    window.scrollTo({top:y, behavior:'smooth'});
+  }
+  $$('a[href="#payments"]').forEach(a=>a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const mm=$('#mobileMenu'), overlay=$('#overlay');
+    if(mm && mm.classList.contains('open')){ mm.classList.remove('open'); overlay && overlay.classList.remove('show'); document.body.style.overflow=''; }
+    openPayments();
+  }));
+  if(location.hash==="#payments"){ setTimeout(openPayments, 150); }
+})();
+</script>
+
+
+<script>
+/* anchor-scroll-with-offset */
+(function(){
+  function getHeaderHeight(){
+    var h = document.getElementById('siteHeader');
+    return h ? h.offsetHeight : 80;
+  }
+  function openIfDetails(el){
+    if(!el) return;
+    var tag = (el.tagName||'').toLowerCase();
+    if(tag === 'details'){ el.open = true; }
+  }
+  function smoothToHash(hash){
+    if(!hash || hash === '#') return;
+    var id = hash.replace(/^#/, '');
+    var el = document.getElementById(id);
+    if(!el) return;
+    openIfDetails(el);
+    var offset = getHeaderHeight();
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  // Global click handler for any in-page anchors
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var href = a.getAttribute('href');
+    if(!href || href.length <= 1) return;
+    e.preventDefault();
+    smoothToHash(href);
+  });
+  // Handle initial hash and hash changes
+  if(location.hash){ setTimeout(function(){ smoothToHash(location.hash); }, 0); }
+  window.addEventListener('hashchange', function(){ smoothToHash(location.hash); });
+  // Keep header offset updated on resize
+  window.addEventListener('resize', function(){
+    var offset = getHeaderHeight();
+    document.documentElement.style.setProperty('--header-offset', offset + 'px');
+  });
+  // Initialize CSS var
+  document.documentElement.style.setProperty('--header-offset', getHeaderHeight() + 'px');
+})();
+</script>
+
+</body>
+</html>
